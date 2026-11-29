@@ -1,0 +1,14 @@
+---
+// Draw footer. Guardrail: must appear on EVERY surface that mentions a draw.
+// It is rendered by the Base layout, so every page gets it.
+import { nextDraw } from '../data/site';
+---
+<div class="legal" role="contentinfo" aria-label="Giveaway terms">
+  <div class="wrap">
+    <span>18+ SA residents · Entries complimentary with membership or pass · <a href="/free-entry">Free entry route available</a></span>
+    <span>
+      {nextDraw ? `${nextDraw.name} closes ${nextDraw.closes}` : 'Draw dates are published with the rules before entries open'}
+      · <a href="/rules">Rules online</a> · Independently audited
+    </span>
+  </div>
+</div>

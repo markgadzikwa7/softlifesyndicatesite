@@ -1,0 +1,169 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import Icon from '../components/Icon.astro';
+import Phone from '../components/Phone.astro';
+import MemberHead from '../components/MemberHead.astro';
+import DotMap from '../components/DotMap.astro';
+import { PORTAL_URL, faq, tiers } from '../data/site';
+const from = tiers[0].monthly;
+---
+<Base>
+  <!-- HERO -->
+  <header class="hero">
+    <div class="wrap">
+      <span class="badge">Founding memberships opening soon</span>
+      <h1>Live soft.<br />Pay smart.</h1>
+      <p class="sub">Member prices at South African brands from R{from} a month. No medical aid, no bank switch, no red tape.</p>
+      <a href={PORTAL_URL} class="pillbtn">Join the Syndicate</a>
+    </div>
+    <div class="stage">
+      <div class="glow"></div>
+      <div class="cloud" style="left:calc(50% - 470px);top:120px"><span></span></div>
+      <div class="cloud" style="left:calc(50% + 230px);top:380px;transform:scale(1.2)"><span></span></div>
+      <Phone class="p1" nav>
+        <MemberHead />
+        <div class="tile"><div class="hd"><span>Membership</span><span>Manage ›</span></div>
+          <div class="mini"><div>Gold VIP<small>R249 / month</small></div><div>Streak<small>7 months · 1.6×</small></div></div></div>
+        <div class="tile"><div class="hd"><span>Confirmed savings</span><span>This year</span></div>
+          <div class="amt tnum">R4,820</div>
+          <div class="row"><span>[Gym partner]</span><span class="ok">+R270</span></div>
+          <div class="row"><span>[Wine estate]</span><span class="ok">+R180</span></div></div>
+      </Phone>
+      <Phone class="p2">
+        <div class="ph-title left">Perks</div>
+        <div class="ph-label">For you</div>
+        <div class="tile"><div class="row"><span>[Gym partner]</span><span class="ok">Save 30%</span></div><div class="row"><span>[Wine estate]</span><span class="ok">2-for-1</span></div><div class="row"><span>[Rosebank boutique]</span><span class="ok">Save 20%</span></div><div class="row"><span>[Coastal hotel]</span><span class="ok">Save 25%</span></div></div>
+        <div class="ph-label">The Major</div>
+        <div class="tile"><div class="row"><span>Your entries</span><span>48</span></div><div class="row"><span>Closes</span><span>[date], 20:00</span></div></div>
+      </Phone>
+    </div>
+  </header>
+
+  <!-- FEATURES -->
+  <section class="sec pt0"><div class="wrap">
+    <div class="feats">
+      <div><div class="bub"><Icon name="tag" /></div><h3>Member prices,<br />instantly</h3></div>
+      <div><div class="bub"><Icon name="store" /></div><h3>40+ South African<br />partner brands*</h3></div>
+      <div><div class="bub"><Icon name="sun" /></div><h3>The Major, free<br />with membership</h3></div>
+    </div>
+    <p class="foot-note">*Launch target. Partner names and figures in these previews are placeholders.</p>
+  </div></section>
+
+  <!-- WHY -->
+  <section class="sec pt0" id="perks"><div class="wrap center">
+    <h2>A members’ club,<br />without the gatekeeping.</h2>
+    <p class="sub" style="margin-top:20px">Join in 5 minutes. Save from your first coffee.</p>
+    <div class="g3">
+      <div class="gcard"><div class="inner"><span style="font-size:15px;font-weight:600">Monthly fee</span><span class="big tnum">R{from}</span><span class="chk">✓ Cancel anytime</span></div><h3>Simple</h3><p>Pay monthly or annually.<br />No contracts, no fine print.</p></div>
+      <div class="gcard"><div class="inner"><span style="font-size:13px;color:var(--muted)">Your [Gym partner] code</span><span class="code">SLS-7K2Q</span><span class="chk">✓ Single use</span></div><h3>Instant</h3><p>Tap a perk, reveal your code,<br />save at the till or online.</p></div>
+      <div class="gcard"><div class="inner" style="gap:10px"><div class="tagrow"><span>Fitness</span><span class="chk">✓ Member price</span></div><div class="tagrow"><span>Dining</span><span class="chk">✓ Member price</span></div><div class="tagrow"><span>Fashion</span><span class="chk">✓ Member price</span></div></div><h3>Everywhere you go</h3><p>Fitness, dining, fashion,<br />tech, travel and auto.</p></div>
+    </div>
+  </div></section>
+
+  <!-- ONE MEMBERSHIP -->
+  <section class="sec pt0"><div class="wrap center">
+    <h2>One membership<br />that does it all.</h2>
+    <div class="g2">
+      <div class="bcard"><h3>Perks</h3><p class="sub">Member prices at SA brands</p>
+        <a href={PORTAL_URL} class="more">Open the app <i><Icon name="chev" size={10} stroke="#F4F0E8" width={3.5} /></i></a>
+        <Phone>
+          <MemberHead />
+          <div class="tile"><div class="hd"><span>Saved this year</span><span>Details ›</span></div><div class="amt tnum" style="font-size:30px">R4,820</div></div>
+          <div class="tile"><div class="row"><span>[Gym partner]</span><span class="ok">Save 30%</span></div><div class="row"><span>[Wine estate]</span><span class="ok">2-for-1</span></div></div>
+        </Phone></div>
+      <div class="bcard"><h3>Concierge</h3><p class="sub">Ask for a deal and it finds it</p>
+        <a href={PORTAL_URL} class="more">Try it <i><Icon name="chev" size={10} stroke="#F4F0E8" width={3.5} /></i></a>
+        <Phone class="concierge">
+          <div style="text-align:center;margin-top:40px"><svg width="90" height="90" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 6.2L20.5 10l-6.3 1.8L12 18l-2.2-6.2L3.5 10l6.3-1.8z" fill="#fff" stroke="#C9D6E2" stroke-width=".6"/><path d="M19 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" fill="#fff" stroke="#C9D6E2" stroke-width=".5"/></svg></div>
+          <div class="ph-title" style="margin-top:20px">Let the Concierge<br />find it for you</div>
+          <p style="text-align:center;font-size:13px;color:var(--muted);margin-top:8px">“Find a gym deal near Rosebank”</p>
+          <div style="text-align:center;margin-top:22px"><span class="pillbtn sm">Ask a question</span></div>
+        </Phone></div>
+    </div>
+  </div></section>
+
+  <!-- MAP -->
+  <section class="sec" style="background:#fff"><div class="wrap center">
+    <h2>Works in Joburg.<br />Works everywhere.</h2>
+    <p class="sub mt">Partners across Gauteng, the Western Cape and KZN, plus online brands that deliver nationwide.</p>
+    <div class="mapgrid">
+      <div class="mf l">
+        <div><div class="bub"><Icon name="pin" size={22} /></div><h4>Gauteng</h4><p>Gyms, restaurants and boutiques from Sandton to Soweto</p></div>
+        <div><div class="bub"><Icon name="pin" size={22} /></div><h4>Western Cape</h4><p>Wine estates, studios and stays across the Cape</p></div>
+      </div>
+      <DotMap />
+      <div class="mf">
+        <div><div class="bub"><Icon name="pin" size={22} /></div><h4>KwaZulu-Natal</h4><p>Coastal hotels, surf and dining along the coast</p></div>
+        <div><div class="bub"><Icon name="globe" size={22} /></div><h4>Online</h4><p>Tech, fashion and wellness brands that deliver to your door</p></div>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- MAJOR / VERIFY -->
+  <section class="sec skyband" id="major">
+    <div class="cloud" style="left:-40px;top:140px;transform:scale(1.3)"><span></span></div>
+    <div class="cloud" style="right:-40px;top:60px;transform:scale(1.1)"><span></span></div>
+    <div class="wrap center">
+      <h2>The Major.<br />Free with membership.</h2>
+      <p class="sub mt">Prizes like six months at a luxury gym, a new phone or a weekend away. Every member is entered automatically.</p>
+      <div class="verify">
+        <div><span class="n">1</span><h4>Committed</h4><p>The draw seed is published before entries open, so nobody can change it later.</p></div>
+        <div><span class="n">2</span><h4>Drawn live</h4><p>A public randomness beacon picks the result on stream, at the time set in the rules.</p></div>
+        <div><span class="n">3</span><h4>Audited</h4><p>An independent auditor checks every draw, and anyone can re-run the verification.</p></div>
+      </div>
+      <p class="foot-note">18+ SA residents. Entries are complimentary with membership or pass. <a href="/free-entry">Free entry route available</a>.</p>
+    </div>
+  </section>
+
+  <!-- HUMANS -->
+  <section class="sec"><div class="wrap center">
+    <h2>The best perk?<br />The humans.</h2>
+    <p class="sub mt">Real people on WhatsApp and chat.<br />Helping with codes, cards and the odd restaurant pick.</p>
+    <div class="chat" aria-label="Example support conversation">
+      <div class="msg"><div class="av">L</div><div class="bb"><b>[Member] <small>17:30</small></b>The gym says my code is for new members only?</div></div>
+      <div class="msg r"><div class="av">C</div><div class="bb"><b>Concierge, Syndicate team <small>17:31</small></b>Sorted. Here’s the code for existing members: SLS-GYM-2Q8L</div></div>
+      <div class="msg"><div class="av">L</div><div class="bb"><b>[Member] <small>17:32</small></b>Sharp, thank you!</div></div>
+    </div>
+    <p class="foot-note">Example conversation.</p>
+  </div></section>
+
+  <!-- MANIFESTO -->
+  <section class="manifesto">
+    <div class="wrap center">
+      <h2>Why should rewards need<br />a medical aid?</h2>
+      <div class="memcard" role="img" aria-label="Illustrative Soft Life membership card">
+        <div class="top"><span class="wm">Soft Life</span><Logo width={64} fill="#E2C68E" /></div>
+        <div class="ft"><span>[Thandi M.]</span><span>Gold VIP</span></div>
+      </div>
+    </div>
+    <div class="cloud" style="left:8%;bottom:-20px;transform:scale(2)"><span></span></div>
+    <div class="cloud" style="left:42%;bottom:-36px;transform:scale(2.4)"><span></span></div>
+    <div class="cloud" style="right:6%;bottom:-24px;transform:scale(2)"><span></span></div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec" id="faq"><div class="wrap center">
+    <h2>Got questions?<br />Here are the answers.</h2>
+    <div class="faq">
+      {faq.map(([q, a]) => (
+        <details><summary>{q}<i><Icon name="down" size={10} width={3} /></i></summary><div class="a">{a}</div></details>
+      ))}
+    </div>
+  </div></section>
+
+  <!-- FINAL -->
+  <section id="join" style="padding:40px 0 20px"><div class="wrap">
+    <div class="final">
+      <div class="fl"><h3>Get started<br />in 5 minutes.</h3>
+        <div class="st"><span>1</span>Join online</div><div class="st"><span>2</span>Add your card to Wallet</div><div class="st"><span>3</span>Start saving</div>
+        <div class="sticker">No paperwork. Promise. <span><Icon name="check" size={11} stroke="#F2EDE3" width={3.5} /></span></div></div>
+      <Phone nav>
+        <MemberHead />
+        <div class="tile"><div class="mini"><div>Gold VIP<small>Active</small></div><div>48 entries<small>The Major</small></div></div></div>
+        <div class="tile"><div class="row"><span>[Gym partner]</span><span class="ok">Save 30%</span></div><div class="row"><span>[Wine estate]</span><span class="ok">2-for-1</span></div></div>
+      </Phone>
+      <div class="fr"><h3>One club,<br />three tiers.</h3><div class="price tnum">R{from}</div><small>From, per month</small><a href={PORTAL_URL} class="pillbtn light">Join</a></div>
+    </div>
+  </div></section>
+</Base>

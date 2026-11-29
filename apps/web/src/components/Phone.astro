@@ -1,0 +1,15 @@
+---
+// Phone mockup frame for illustrative app previews. Content goes in the slot.
+interface Props { class?: string; style?: string; nav?: boolean; label?: string }
+const { class: cls = '', style, nav = false, label = 'Illustrative app preview' } = Astro.props;
+---
+<div class={`phone ${cls}`} style={style} role="img" aria-label={label}>
+  <div class="stat" aria-hidden="true"><span>9:41</span><span>●●● ▮</span></div>
+  <slot />
+  {nav && (
+    <div class="phnav" aria-hidden="true">
+      <div class="p"><span class="on">Home</span><span>Perks</span><span>Major</span><span>Me</span></div>
+      <div class="c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B2E22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+    </div>
+  )}
+</div>

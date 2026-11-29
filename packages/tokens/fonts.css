@@ -1,0 +1,5 @@
+/* Self-hosted fonts (no Google Fonts request, POPIA-friendly, no third-party CDN).
+   Free stand-ins for Popcorn's Untitled Serif / Messina Sans. To switch to licensed
+   fonts later, replace these imports and the --serif / --sans tokens. */
+@import '@fontsource-variable/source-serif-4/opsz.css';
+@import '@fontsource-variable/instrument-sans/index.css';

@@ -1,0 +1,54 @@
+---
+import '@sls/tokens/fonts.css';
+import '@sls/tokens/tokens.css';
+import '../styles/site.css';
+import Logo from '../components/Logo.astro';
+import DrawFooter from '../components/DrawFooter.astro';
+import { PORTAL_URL } from '../data/site';
+
+interface Props { title?: string; description?: string }
+const {
+  title = 'Soft Life Syndicate: Live soft. Pay smart.',
+  description = 'Member prices at South African brands from R99 a month, plus the Major, free with membership. No medical aid, no bank switch, no red tape.',
+} = Astro.props;
+const home = Astro.url.pathname === '/';
+const a = (hash: string) => (home ? hash : '/' + hash);
+---
+<!doctype html>
+<html lang="en-ZA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#F4F0E8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_ZA" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <nav class="top" aria-label="Main">
+      <div class="wrap">
+        <a href="/" class="brand"><Logo width={30} />Soft Life Syndicate</a>
+        <div class="links">
+          <a href={a('#perks')}>Perks</a><a href={a('#major')}>The Major</a><a href={a('#faq')}>FAQ</a>
+        </div>
+        <a href={PORTAL_URL} class="pillbtn nav-cta">Join from R99</a>
+      </div>
+    </nav>
+    <main id="main"><slot /></main>
+    <footer>
+      <div class="wrap">
+        <span>© {new Date().getFullYear()} Soft Life Syndicate</span>
+        <span class="flinks">
+          <a href="/terms">Terms</a> · <a href="/privacy">Privacy (POPIA)</a> · <a href="/rules">Competition rules</a> ·
+          <a href="/free-entry">Free entry route</a> · <a href="/partners">Partner with us</a>
+        </span>
+      </div>
+    </footer>
+    <DrawFooter />
+  </body>
+</html>

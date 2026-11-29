@@ -1,0 +1,19 @@
+{
+  "name": "soft-life-syndicate",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "tokens": "npm run build -w @sls/tokens",
+    "dev": "npm run tokens && npm run dev -w @sls/web",
+    "build": "npm run tokens && npm run build -w @sls/web && npm run check:copy",
+    "preview": "npm run preview -w @sls/web",
+    "check:copy": "node scripts/check-copy.mjs"
+  }
+}

@@ -1,0 +1,25 @@
+---
+// Dotted map of South Africa, rebuilt at build time from row spans (same dots as the prototype).
+// Each row: [y, [xStart, xEnd], ...] on a 9px grid.
+const rows: [number, ...[number, number][]][] = [
+  [87, [382, 436]], [96, [382, 436]], [105, [373, 436]], [114, [364, 436]], [123, [355, 445]],
+  [132, [346, 445]], [141, [337, 445]], [150, [328, 445]], [159, [148, 148], [319, 445]],
+  [168, [148, 166], [310, 445]], [177, [148, 184], [301, 445]], [186, [148, 202], [229, 445]],
+  [195, [148, 454]], [204, [148, 463]], [213, [148, 472]], [222, [148, 472]], [231, [148, 472]],
+  [240, [148, 463]], [249, [148, 463]], [258, [148, 463]], [267, [67, 85], [139, 463]],
+  [276, [67, 454]], [285, [67, 436]], [294, [76, 427]], [303, [76, 427]], [312, [76, 418]],
+  [321, [85, 418]], [330, [85, 409]], [339, [94, 409]], [348, [94, 400]], [357, [103, 391]],
+  [366, [103, 382]], [375, [103, 373]], [384, [103, 364]], [393, [103, 355]], [402, [103, 337]],
+  [411, [103, 319]], [420, [112, 301]], [429, [112, 220]], [438, [112, 175]], [447, [139, 157]],
+];
+const dots: [number, number][] = [];
+for (const [y, ...spans] of rows) for (const [a, b] of spans) for (let x = a; x <= b; x += 9) dots.push([x, y]);
+// Johannesburg, Cape Town, Durban
+const pins = [[353, 197], [107, 426], [429, 305]];
+---
+<div class="dotglobe" role="img" aria-label="Dotted map of South Africa with Johannesburg, Cape Town and Durban marked">
+  <svg viewBox="0 0 520 520" width="100%" height="100%" aria-hidden="true">
+    <g fill="#9DB2C7">{dots.map(([x, y]) => <circle cx={x} cy={y} r="2.4" />)}</g>
+    {pins.map(([x, y]) => (<><circle cx={x} cy={y} r="16" fill="#1B2E22" opacity=".15" /><circle cx={x} cy={y} r="6" fill="#1B2E22" /></>))}
+  </svg>
+</div>
