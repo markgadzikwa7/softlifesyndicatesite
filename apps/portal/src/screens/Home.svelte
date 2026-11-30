@@ -4,6 +4,7 @@
   import Logo from '../lib/Logo.svelte';
   import Icon from '../lib/Icon.svelte';
   import DrawFooter from '../lib/DrawFooter.svelte';
+  import RotatingHint from '../lib/RotatingHint.svelte';
 
   let { go, openSheet }: { go: (t: string) => void; openSheet: (s: string) => void } = $props();
 
@@ -35,8 +36,9 @@
   const left = $derived(steps.filter((s) => !s.done).length);
 </script>
 
-<button class="li" style="background:none;border:0;padding:12px 6px;color:#7C857F" onclick={() => openSheet('ask')}>
-  <span style="display:flex;gap:10px;align-items:center"><Icon name="search" size={20} />Ask the Concierge</span>
+<button class="askbar" onclick={() => openSheet('ask')} aria-label="Ask the Concierge">
+  <Icon name="search" size={20} />
+  <RotatingHint hints={['Find a gym deal near me', 'When does the Major close?', 'How does my streak grow?', 'Which partners are live?']} />
 </button>
 
 <div class="grid two">
@@ -48,7 +50,7 @@
         <div style="display:flex;align-items:flex-end"><Logo width={58} fill={tierCode === 'plus' ? '#E2C68E' : tierCode === 'black' ? '#F2EDE3' : '#1B2E22'} /></div>
       </div>
       <button class="glass" onclick={() => (view = (view + 1) % 3)} aria-label="Switch what the card shows">
-        <div><div class="lbl">{views[view].l}</div><div class="val tnum">{views[view].v}<small>{views[view].s}</small></div></div>
+        {#key view}<div><div class="lbl">{views[view].l}</div><div class="val tnum">{views[view].v}<small>{views[view].s}</small></div></div>{/key}
         <Icon name="swap" stroke="#F2EDE3" size={22} w={2.4} />
       </button>
     </div>

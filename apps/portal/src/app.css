@@ -147,3 +147,74 @@ a{color:inherit}
 .spinner{width:28px;height:28px;border-radius:50%;border:3px solid #D9D1C1;border-top-color:var(--club);animation:spin 1s linear infinite;margin:80px auto}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.spinner{animation-duration:3s}.toggle,.toggle::after{transition:none}}
+
+/* ================= Motion ================= */
+/* Page-to-page (cross-document) slides between the site and /app. */
+@view-transition { navigation: auto; }
+
+/* In-app tab changes: direction-aware slide via the View Transitions API (lib/motion.ts). */
+main { view-transition-name: page; }
+.topbar { view-transition-name: topbar; }
+.nav { view-transition-name: nav; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition-old(page) { animation: vt-out-fwd .32s cubic-bezier(.4,0,.2,1) both; }
+::view-transition-new(page) { animation: vt-in-fwd .55s cubic-bezier(.16,1,.3,1) both; }
+html[data-dir='back']::view-transition-old(page) { animation-name: vt-out-back; }
+html[data-dir='back']::view-transition-new(page) { animation-name: vt-in-back; }
+@keyframes vt-out-fwd { to { opacity: 0; transform: translateX(-5%) scale(.985); filter: blur(2px); } }
+@keyframes vt-in-fwd { from { opacity: 0; transform: translateX(7%); } }
+@keyframes vt-out-back { to { opacity: 0; transform: translateX(5%) scale(.985); filter: blur(2px); } }
+@keyframes vt-in-back { from { opacity: 0; transform: translateX(-7%); } }
+
+/* Staggered rise of each screen's blocks when it mounts. */
+main > * { animation: rise .7s cubic-bezier(.16,1,.3,1) both; }
+main > *:nth-child(2) { animation-delay: .05s; } main > *:nth-child(3) { animation-delay: .1s; }
+main > *:nth-child(4) { animation-delay: .15s; } main > *:nth-child(5) { animation-delay: .2s; }
+main > *:nth-child(6) { animation-delay: .25s; } main > *:nth-child(n+7) { animation-delay: .3s; }
+.grid > * { animation: rise .7s cubic-bezier(.16,1,.3,1) both; }
+.grid > *:nth-child(2) { animation-delay: .08s; } .grid > *:nth-child(3) { animation-delay: .16s; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
+/* Gliding nav highlight (mobile pill + desktop tabs). */
+.pill { position: relative; }
+.pill .indicator { position: absolute; left: 6px; top: 6px; height: 54px; width: calc((100% - 12px) / 4); border-radius: 999px;
+  background: #fff; box-shadow: 0 2px 10px rgba(20,20,20,.08); transition: transform .5s cubic-bezier(.16,1,.3,1); }
+.tab { position: relative; z-index: 1; transition: color .3s, transform .2s; }
+.tab.on { background: transparent; box-shadow: none; }
+.tab:active { transform: scale(.94); }
+@media (min-width: 900px) {
+  .toptabs { position: relative; }
+  .toptabs button { position: relative; z-index: 1; flex: 1; min-width: 104px; transition: color .3s; }
+  .toptabs button.on { background: transparent; color: var(--bone); }
+  .toptabs .indicator { position: absolute; left: 4px; top: 4px; height: 38px; width: calc((100% - 8px) / 5); border-radius: 999px;
+    background: var(--club); transition: transform .5s cubic-bezier(.16,1,.3,1); }
+}
+
+/* Concierge entry points. */
+.askbar { display: flex; align-items: center; gap: 10px; width: 100%; height: 50px; padding: 0 16px; margin: 4px 0 6px;
+  border-radius: 999px; background: rgba(255,255,255,.6); color: #7C857F; font-size: 15.5px; text-align: left;
+  transition: background .25s, box-shadow .25s; }
+.askbar:hover { background: #fff; box-shadow: 0 8px 24px rgba(20,20,20,.06); }
+.ai { transition: transform .25s cubic-bezier(.16,1,.3,1); }
+.ai:hover { transform: scale(1.06) rotate(-6deg); }
+.ai:active { transform: scale(.94); }
+
+/* Tactile buttons and cards. */
+.cta { transition: transform .2s cubic-bezier(.16,1,.3,1), box-shadow .25s, background .25s; }
+.cta:not(:disabled):hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(27,46,34,.18); }
+.cta:not(:disabled):active { transform: scale(.98); }
+button.card, .perk, button.glass { transition: transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s; }
+button.card:hover, .perk:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(20,20,20,.1); }
+.perk:active, button.card:active { transform: scale(.985); }
+.mcard { transition: transform .6s cubic-bezier(.16,1,.3,1); }
+.wallet:hover .mcard { transform: translateY(-8px) rotate(-.6deg); }
+.glass .val { animation: rise .5s cubic-bezier(.16,1,.3,1); }
+.toggle { transition: background .3s; } .toggle::after { transition: transform .35s cubic-bezier(.16,1,.3,1); }
+.ring .arc { transition: stroke-dashoffset 1.4s cubic-bezier(.16,1,.3,1); }
+
+@media (prefers-reduced-motion: reduce) {
+  main > *, .grid > *, .glass .val { animation: none; }
+  ::view-transition-old(page), ::view-transition-new(page) { animation: none; }
+  .pill .indicator, .toptabs .indicator, .mcard, .ring .arc { transition: none; }
+  .wallet:hover .mcard { transform: none; }
+}

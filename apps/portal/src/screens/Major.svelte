@@ -14,6 +14,8 @@
   const cd = $derived(draw ? countdown(draw.closes_at, now) : null);
   const span = $derived(draw ? new Date(draw.closes_at).getTime() - new Date(draw.opens_at).getTime() : 1);
   const C = 389.6;
+  let mounted = $state(false);
+  $effect(() => { const r = requestAnimationFrame(() => (mounted = true)); return () => cancelAnimationFrame(r); });
 
   const eligible = $derived([
     { ok: app.membership?.status === 'active', t: 'Active membership or pass', s: 'Or use the free entry route' },
@@ -40,7 +42,7 @@
     <div class="card" style="text-align:center">
       <div class="ring">
         <svg width="150" height="150"><circle cx="75" cy="75" r="62" fill="none" stroke="#E4DCCB" stroke-width="16"/>
-          <circle cx="75" cy="75" r="62" fill="none" stroke="#1B2E22" stroke-width="16" stroke-linecap="round" stroke-dasharray={C} stroke-dashoffset={(C * (1 - Math.max(0.03, Math.min(1, cd.ms / span)))).toFixed(1)}/></svg>
+          <circle class="arc" cx="75" cy="75" r="62" fill="none" stroke="#1B2E22" stroke-width="16" stroke-linecap="round" stroke-dasharray={C} stroke-dashoffset={mounted ? (C * (1 - Math.max(0.03, Math.min(1, cd.ms / span)))).toFixed(1) : C}/></svg>
         <div class="in"><div><b class="tnum">{cd.d}</b><span>days to close</span></div></div>
       </div>
       <p class="muted" style="font-size:13px">Closes {sast(draw.closes_at)} · live draw {sast(draw.draw_at)}</p>

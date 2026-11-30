@@ -1,5 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { fade, fly } from 'svelte/transition';
+  import { expoOut, cubicIn } from 'svelte/easing';
+  import { transition, motionOK, isDesktop } from './lib/motion';
   import { app, boot } from './lib/store.svelte';
   import Logo from './lib/Logo.svelte';
   import Icon from './lib/Icon.svelte';
@@ -16,9 +19,20 @@
   type Tab = (typeof TABS)[number][0];
   const fromHash = (): Tab => (TABS.find(([k]) => location.hash === '#/' + k)?.[0] ?? 'home');
   let tab = $state<Tab>(fromHash());
+  const idx = (t: string) => TABS.findIndex(([k]) => k === t);
   function go(t: string) { location.hash = '/' + t; }
+  function setTab(next: Tab) {
+    if (next === tab) return;
+    transition(idx(next) > idx(tab) ? 'fwd' : 'back', () => { tab = next; scrollTo(0, 0); });
+  }
 
   let sheet = $state<'' | 'ask' | 'phone' | 'code'>('');
+  // Keep rendering the last sheet while it slides out.
+  let last = $state<'ask' | 'phone' | 'code'>('ask');
+  $effect(() => { if (sheet) last = sheet; });
+  const dur = (ms: number) => (motionOK() ? ms : 0);
+  const sheetIn = () => (isDesktop() ? { x: 460, duration: dur(560), easing: expoOut } : { y: 700, duration: dur(560), easing: expoOut });
+  const sheetOut = () => (isDesktop() ? { x: 460, duration: dur(260), easing: cubicIn } : { y: 700, duration: dur(280), easing: cubicIn });
   let code = $state({ title: '', code: '', note: '', url: '' });
   let toastMsg = $state('');
   function toast(t: string) { toastMsg = t; setTimeout(() => (toastMsg = ''), 1800); }
@@ -30,13 +44,13 @@
 
   onMount(() => {
     boot();
-    const onHash = () => { tab = fromHash(); scrollTo(0, 0); };
+    const onHash = () => setTab(fromHash());
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && (sheet = '');
     addEventListener('hashchange', onHash); addEventListener('keydown', onKey);
     return () => { removeEventListener('hashchange', onHash); removeEventListener('keydown', onKey); };
   });
 
-  const titles: Record<string, string> = { ask: 'Ask the Concierge', phone: 'Verify your mobile', code: '' };
+  const titles: Record<string, string> = { ask: 'Concierge', phone: 'Verify your mobile', code: '' };
 </script>
 
 {#if toastMsg}<div class="toast" role="status">{toastMsg}</div>{/if}
@@ -52,6 +66,7 @@
     <header class="topbar">
       <a class="brand" href="/"><Logo width={28} />Soft Life Syndicate</a>
       <nav class="toptabs" aria-label="Sections">
+        <span class="indicator" style="transform:translateX({idx(tab) * 100}%)" aria-hidden="true"></span>
         {#each TABS as [k, label]}<button class:on={tab === k} onclick={() => go(k)} aria-current={tab === k ? 'page' : undefined}>{label}</button>{/each}
         <button onclick={() => openSheet('ask')}>Concierge</button>
       </nav>
@@ -66,6 +81,7 @@
 
   <nav class="nav" aria-label="Main">
     <div class="pill">
+      <span class="indicator" style="transform:translateX({idx(tab) * 100}%)" aria-hidden="true"></span>
       {#each TABS as [k, label]}
         <button class="tab" class:on={tab === k} onclick={() => go(k)} aria-current={tab === k ? 'page' : undefined}>
           <Icon name={k} />{k === 'major' ? 'Major' : label}</button>
@@ -77,16 +93,16 @@
   </nav>
 
   {#if sheet}
-    <div class="scrim" onclick={() => (sheet = '')} aria-hidden="true"></div>
-    <div class="sheet" role="dialog" aria-modal="true" aria-label={sheet === 'code' ? code.title : titles[sheet]}>
+    <div class="scrim" onclick={() => (sheet = '')} aria-hidden="true" transition:fade={{ duration: dur(300) }}></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-label={last === 'code' ? code.title : titles[last]} in:fly={sheetIn()} out:fly={sheetOut()}>
       <div class="grab"></div>
       <div class="sheethd">
         <button class="round" onclick={() => (sheet = '')} aria-label="Close"><Icon name="x" size={18} /></button>
-        <h3>{sheet === 'code' ? code.title : titles[sheet]}</h3><span style="width:42px"></span>
+        <h3>{last === 'code' ? code.title : titles[last]}</h3><span style="width:42px"></span>
       </div>
-      {#if sheet === 'ask'}<Concierge />
-      {:else if sheet === 'phone'}<PhoneSheet done={() => { sheet = ''; toast('Number verified'); }} />
-      {:else if sheet === 'code'}
+      {#if last === 'ask'}<Concierge />
+      {:else if last === 'phone'}<PhoneSheet done={() => { sheet = ''; toast('Number verified'); }} />
+      {:else if last === 'code'}
         {#if code.code}
           <div class="card tnum" style="font-size:30px;font-weight:600;text-align:center;letter-spacing:.06em;user-select:all;padding:22px 0">{code.code}</div>
           <p class="muted" style="text-align:center;font-size:13.5px;margin:10px 0 4px">{code.note}</p>
