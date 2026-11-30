@@ -7,13 +7,27 @@ South African members' rewards club: member prices at partner brands, plus the M
 | Path | What |
 |---|---|
 | `apps/web` | Marketing site (Astro, fully static, Cloudflare Pages) |
+| `packages/db` | Supabase client, generated types, sign-in helpers (email code, profile, phone code) |
 | `packages/tokens` | Design tokens (`tokens.js` → generated `tokens.css`) and self-hosted fonts |
-| `supabase/migrations` | Postgres schema (Module 3): RLS, hash-chained entry ledger, freeze/draw |
+| `supabase/migrations` | Postgres schema (Module 3), Module 1 product catalogue, sign-up RPCs. Filenames match the versions applied to Supabase |
+| `supabase/tests` | End-to-end draw test (local throwaway Postgres only) |
 | `tools/verify/verify.py` | Independent draw verifier shipped in every audit pack (stdlib only) |
 | `scripts/check-copy.mjs` | Compliance copy check, runs after every build |
 | `docs/` | Technical handoff |
 
 Coming in later build steps: `apps/portal` (desktop portal + PWA), `supabase/functions` (webhooks, billing).
+
+## Database (Supabase, project `hoicsphwlywwnrqgvtae`, eu-central-1 Frankfurt)
+
+```bash
+npm run test:db    # needs Postgres 15+ binaries; runs every migration + a full draw, then verify.py on the pack
+```
+
+The test spins up a throwaway Postgres, signs up members through `complete_profile`, verifies phones, bills them, adds passes, a refund and a free entry, freezes, draws, exports an audit pack (`scripts/export_pack.py`) and checks it with `tools/verify/verify.py`. Never point it at Supabase.
+
+New migrations: add `supabase/migrations/<timestamp>_<name>.sql`, run `npm run test:db`, apply to Supabase, then rename the file to the version Supabase recorded and regenerate `packages/db/src/database.types.ts`.
+
+Sign-in flow (`@sls/db`): email code → `complete_profile` (18+, province, required consents: terms, privacy, giveaway rules) → SMS code. A trigger copies a verified +27 number to `users.phone_verified_at`; only phone-verified members are entered into draws.
 
 ## Run it
 
