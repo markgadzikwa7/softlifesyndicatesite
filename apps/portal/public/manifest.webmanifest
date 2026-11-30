@@ -1,0 +1,10 @@
+{
+  "name": "Soft Life Syndicate",
+  "short_name": "Soft Life",
+  "start_url": "/app/",
+  "scope": "/app/",
+  "display": "standalone",
+  "background_color": "#F2EDE3",
+  "theme_color": "#F2EDE3",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

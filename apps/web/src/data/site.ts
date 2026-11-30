@@ -1,9 +1,8 @@
 // Content and config for the marketing site. Copy lives here so it can be reviewed
 // against the compliance guardrails (docs/technical-handoff.md, section 7) in one place.
 
-// Where "Join" and app links go. Set PUBLIC_PORTAL_URL in Cloudflare Pages once the portal
-// exists (build step 3). Until then they point at the waitlist anchor.
-export const PORTAL_URL: string = import.meta.env.PUBLIC_PORTAL_URL || '#join';
+// Where "Join" and app links go: the member portal, served from /app on this same site.
+export const PORTAL_URL: string = import.meta.env.PUBLIC_PORTAL_URL || '/app/';
 
 // Pre-launch: no live draw yet, so the footer gives no dates. When a giveaway is
 // scheduled, fill this in (later it will be read from Supabase `giveaways`).

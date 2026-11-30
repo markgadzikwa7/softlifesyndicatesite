@@ -25,5 +25,18 @@ for (const f of pages) {
   if (!html.includes('aria-label="Giveaway terms"')) { console.error(`✗ ${f}: draw footer missing`); fail++; }
   if (!/href="\/free-entry"/.test(html)) { console.error(`✗ ${f}: free entry route link missing`); fail++; }
 }
+// Portal copy lives in Svelte/TS source (rendered client-side), so scan the source text too.
+const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) =>
+  e.isDirectory() ? walk(join(d, e.name)) : /\.(svelte|ts)$/.test(e.name) ? [join(d, e.name)] : []);
+for (const f of walk('apps/portal/src')) {
+  const text = readFileSync(f, 'utf8').replace(/<svg[\s\S]*?<\/svg>/g, '');
+  for (const re of banned) {
+    const m = text.match(re);
+    if (m) { console.error(`✗ ${f}: banned wording "${m[0]}"`); fail++; }
+  }
+  if (/\blotter(y|ies)\b/i.test(text)) { console.error(`✗ ${f}: mentions lottery`); fail++; }
+}
+if (!readFileSync('apps/portal/src/lib/DrawFooter.svelte', 'utf8').includes('LINKS.freeEntry')) { console.error('✗ portal draw footer lost the free entry link'); fail++; }
+
 if (fail) { console.error(`${fail} guardrail problem(s).`); process.exit(1); }
-console.log(`✓ copy guardrails passed on ${pages.length} pages`);
+console.log(`✓ copy guardrails passed on ${pages.length} pages + portal source`);

@@ -12,9 +12,10 @@
   "scripts": {
     "tokens": "npm run build -w @sls/tokens",
     "dev": "npm run tokens && npm run dev -w @sls/web",
-    "build": "npm run tokens && npm run build -w @sls/web && npm run check:copy",
+    "build": "npm run tokens && npm run build -w @sls/web && npm run build -w @sls/portal && node scripts/assemble.mjs && npm run check:copy",
     "preview": "npm run preview -w @sls/web",
     "check:copy": "node scripts/check-copy.mjs",
-    "test:db": "bash scripts/test-db.sh"
+    "test:db": "bash scripts/test-db.sh",
+    "dev:portal": "npm run tokens && npm run dev -w @sls/portal"
   }
 }

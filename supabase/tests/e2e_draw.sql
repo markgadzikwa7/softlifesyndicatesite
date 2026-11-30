@@ -111,6 +111,19 @@ do $$ begin
   if (select count(*) from memberships) <> 1 then raise exception 'FAIL: RLS memberships'; end if;
   if (select count(*) from consents) < 3 then raise exception 'FAIL: own consents hidden'; end if;
   if (select count(*) from membership_tiers) <> 3 then raise exception 'FAIL: tiers not public'; end if;
+  if (select count(*) from my_consents) < 3 then raise exception 'FAIL: my_consents view'; end if;
+  perform * from my_draw_entries;
+  begin
+    perform * from staff; raise exception 'FAIL: staff readable';
+  exception when insufficient_privilege then null; end;
+end $$;
+reset role;
+set role anon;
+do $$ begin
+  if (select count(*) from membership_tiers) <> 3 then raise exception 'FAIL: tiers not public to anon'; end if;
+  begin
+    perform * from users; raise exception 'FAIL: anon can read users';
+  exception when insufficient_privilege then null; end;
 end $$;
 reset role;
 
