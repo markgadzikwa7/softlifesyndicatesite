@@ -1,9 +1,9 @@
 // Static build only. Cloudflare Pages serves dist/ as plain files (no Functions, so
-// none of the free plan's 10 ms CPU limit applies). Set SITE_URL once the domain is bought.
+// none of the free plan's 10 ms CPU limit applies). Override with SITE_URL for previews.
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://softlifesyndicate.pages.dev',
+  site: process.env.SITE_URL || 'https://softlifesyndicate.co.za',
   output: 'static',
   trailingSlash: 'never',
   build: { format: 'file', inlineStylesheets: 'auto' },

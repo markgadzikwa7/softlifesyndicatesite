@@ -46,6 +46,8 @@ Connect the Git repo in Cloudflare → Workers & Pages → Create → Pages → 
 - Build output directory: `apps/web/dist`
 - Environment variables: `NODE_VERSION=22`, later `SITE_URL` (once the .co.za is bought) and `PUBLIC_PORTAL_URL` (once the portal exists)
 
+Live at https://softlifesyndicate.co.za (www redirects to the apex; DNS is on Cloudflare, registrar Crazy Domains). Email sends from `mail.softlifesyndicate.co.za` via Resend.
+
 No Pages Functions are used, so the free plan's 10 ms CPU limit never applies. Security headers are in `apps/web/public/_headers`.
 
 ## Design tokens
