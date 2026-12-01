@@ -12,6 +12,9 @@ import { examplePrizes } from '@sls/tokens/prizes';
         <img src={photoUrl(p.key, 1200, 640)} srcset={photoSrcset(p.key, 640 / 1200, [700, 1200, 1600])}
              sizes="(max-width: 980px) 86vw, 780px" style={p.pos ? `object-position:${p.pos}` : undefined} alt={photos[p.key].alt} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
         <figcaption><span class="chip">Example prize</span><b>{p.title}</b><span class="line">{p.line}</span></figcaption>
+        {photos[p.key].license && (
+          <small class="lic">Photo: <a href={photos[p.key].page} rel="noopener" target="_blank">{photos[p.key].credit}</a>, cropped, <a href={photos[p.key].licenseUrl} rel="noopener license" target="_blank">{photos[p.key].license}</a></small>
+        )}
       </figure>
     ))}
   </div>
@@ -67,6 +70,8 @@ import { examplePrizes } from '@sls/tokens/prizes';
   .prize-card b { font-family: var(--serif); font-weight: 400; font-size: 30px; letter-spacing: -.02em; line-height: 1.1; }
   .prize-card .line { font-size: 15px; opacity: .9; }
   .chip { font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; background: rgba(242, 237, 227, .92); color: var(--club); padding: 5px 10px; border-radius: 999px; }
+  .lic { position: absolute; top: 12px; right: 14px; font-size: 11px; color: rgba(255,255,255,.92); background: rgba(20,24,20,.45); padding: 4px 9px; border-radius: 999px; backdrop-filter: blur(6px); }
+  .lic a { color: inherit; text-decoration: underline; }
   .prize-ctrl { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 14px; }
   .prize-ctrl > button { width: 40px; height: 40px; border-radius: 50%; background: #fff; box-shadow: 0 6px 16px rgba(27, 46, 34, .1); font-size: 22px; line-height: 1; color: var(--club); }
   .pc-dots { display: flex; gap: 8px; }

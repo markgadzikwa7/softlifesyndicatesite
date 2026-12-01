@@ -4,6 +4,8 @@
 // Alt text is written for what each photo shows here, not copied from Unsplash.
 // Entries with `local` are our own AI-generated illustrations, self-hosted from /img/<local>-<w>.jpg
 // (600, 1000, 1600 wide, 16:9). They show no real members, partners or winners.
+// Entries with `wm` are Wikimedia Commons photos under a Creative Commons licence: credit + licence
+// must be shown next to the image (PrizeCarousel does) and on /credits.
 
 export const photos = {
   fitness: {
@@ -62,9 +64,10 @@ export const photos = {
     credit: 'Soft Life Syndicate (AI-generated illustration)', focus: 'center',
   },
   phone: {
-    id: 'photo-1757710436034-f1d7372ec1be',
-    alt: 'The front and back of a new Pro iPhone in orange',
-    credit: 'Igor Omilaev', page: 'https://unsplash.com/photos/X4S-G_Q9U9g', focus: 'center',
+    wm: '3/34/IPhone_18_Pro_Max_rear.jpg',
+    alt: 'An iPhone 18 Pro Max in burgundy, seen from the back',
+    credit: '茅野ふたば', page: 'https://commons.wikimedia.org/wiki/File:IPhone_18_Pro_Max_rear.jpg',
+    license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', focus: 'center',
   },
   safari: {
     id: 'photo-1667987566780-3b31fa5485c8',
@@ -80,8 +83,16 @@ export const photos = {
 
 /** Sized Unsplash URL (auto WebP/AVIF, cropped). */
 const LOCAL_WIDTHS = [600, 1000, 1600];
+// Wikimedia Commons only serves standard thumbnail widths.
+const WM_WIDTHS = [500, 960, 1280, 1920];
+const wmUrl = (path, w) => `https://upload.wikimedia.org/wikipedia/commons/thumb/${path}/${w}px-${path.split('/').pop()}`;
 export const photoUrl = (key, w, h) => {
   const p = photos[key];
+  if (p.wm) {
+    // Portrait originals: callers crop with object-fit, so size by width only.
+    const size = WM_WIDTHS.find((x) => x >= w) ?? WM_WIDTHS[WM_WIDTHS.length - 1];
+    return wmUrl(p.wm, size);
+  }
   if (p.local) {
     // Pick the smallest self-hosted size that covers the request (callers crop with object-fit/background-size).
     const need = Math.max(w, h ? Math.round(h * 16 / 9) : 0);
@@ -95,4 +106,5 @@ export const photoUrl = (key, w, h) => {
 
 /** srcset for responsive images at a given aspect ratio (h/w). */
 export const photoSrcset = (key, ratio, widths = [400, 700, 1000, 1400]) =>
+  photos[key].wm ? WM_WIDTHS.map((w) => `${wmUrl(photos[key].wm, w)} ${w}w`).join(', ') :
   photos[key].local ? LOCAL_WIDTHS.map((w) => `/img/${photos[key].local}-${w}.jpg ${w}w`).join(', ') : widths.map((w) => `${photoUrl(key, w, Math.round(w * ratio))} ${w}w`).join(', ');
