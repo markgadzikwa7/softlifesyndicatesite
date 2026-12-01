@@ -64,10 +64,9 @@ export const photos = {
     credit: 'Soft Life Syndicate (AI-generated illustration)', focus: 'center',
   },
   phone: {
-    wm: '3/34/IPhone_18_Pro_Max_rear.jpg',
-    alt: 'An iPhone 18 Pro Max in burgundy, seen from the back',
-    credit: '茅野ふたば', page: 'https://commons.wikimedia.org/wiki/File:IPhone_18_Pro_Max_rear.jpg',
-    license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', focus: 'center',
+    local: 'iphone18-burgundy', widths: [600, 1000, 1080],
+    alt: 'A new burgundy iPhone 18 Pro Max in its open box, with the Apple bag behind',
+    credit: 'Soft Life Syndicate (own photo)', focus: 'center',
   },
   safari: {
     id: 'photo-1667987566780-3b31fa5485c8',
@@ -96,7 +95,8 @@ export const photoUrl = (key, w, h) => {
   if (p.local) {
     // Pick the smallest self-hosted size that covers the request (callers crop with object-fit/background-size).
     const need = Math.max(w, h ? Math.round(h * 16 / 9) : 0);
-    const size = LOCAL_WIDTHS.find((x) => x >= need) ?? LOCAL_WIDTHS[LOCAL_WIDTHS.length - 1];
+    const ws = p.widths ?? LOCAL_WIDTHS;
+    const size = ws.find((x) => x >= (p.widths ? w : need)) ?? ws[ws.length - 1];
     return `/img/${p.local}-${size}.jpg`;
   }
   // Crop around faces when there are any (imgix), else keep the chosen focus.
@@ -107,4 +107,4 @@ export const photoUrl = (key, w, h) => {
 /** srcset for responsive images at a given aspect ratio (h/w). */
 export const photoSrcset = (key, ratio, widths = [400, 700, 1000, 1400]) =>
   photos[key].wm ? WM_WIDTHS.map((w) => `${wmUrl(photos[key].wm, w)} ${w}w`).join(', ') :
-  photos[key].local ? LOCAL_WIDTHS.map((w) => `/img/${photos[key].local}-${w}.jpg ${w}w`).join(', ') : widths.map((w) => `${photoUrl(key, w, Math.round(w * ratio))} ${w}w`).join(', ');
+  photos[key].local ? (photos[key].widths ?? LOCAL_WIDTHS).map((w) => `/img/${photos[key].local}-${w}.jpg ${w}w`).join(', ') : widths.map((w) => `${photoUrl(key, w, Math.round(w * ratio))} ${w}w`).join(', ');

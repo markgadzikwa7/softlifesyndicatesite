@@ -5,7 +5,7 @@ import { photos } from '@sls/tokens/photos';
 <Base title="Photo credits | Soft Life Syndicate">
   <article class="page">
     <h1>Photo credits</h1>
-    <p>Most lifestyle photography on this site and in the member app comes from Unsplash and is used under the Unsplash License; photos marked CC BY-SA come from Wikimedia Commons and are used under that licence. Thank you to these photographers. Images marked as AI-generated illustrations were made for Soft Life Syndicate.</p>
+    <p>Most lifestyle photography on this site and in the member app comes from Unsplash and is used under the Unsplash License. Thank you to these photographers. Images marked as AI-generated illustrations were made for Soft Life Syndicate.</p>
     <ul>
       {Object.values(photos).map((p) => (<li>{p.page ? <a href={p.page} rel="noopener" target="_blank">{p.alt}</a> : p.alt} · {p.local ? p.credit : `photo by ${p.credit}`}{p.license && <>, <a href={p.licenseUrl} rel="noopener license" target="_blank">{p.license}</a> via Wikimedia Commons (cropped)</>}</li>))}
     </ul>
