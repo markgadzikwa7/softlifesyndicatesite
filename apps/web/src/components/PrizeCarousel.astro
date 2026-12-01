@@ -10,7 +10,7 @@ import { examplePrizes } from '@sls/tokens/prizes';
     {examplePrizes.map((p, i) => (
       <figure class="prize-card" aria-roledescription="slide" aria-label={`${i + 1} of ${examplePrizes.length}`}>
         <img src={photoUrl(p.key, 1200, 640)} srcset={photoSrcset(p.key, 640 / 1200, [700, 1200, 1600])}
-             sizes="(max-width: 980px) 86vw, 780px" alt={photos[p.key].alt} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+             sizes="(max-width: 980px) 86vw, 780px" style={p.pos ? `object-position:${p.pos}` : undefined} alt={photos[p.key].alt} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
         <figcaption><span class="chip">Example prize</span><b>{p.title}</b><span class="line">{p.line}</span></figcaption>
       </figure>
     ))}
