@@ -49,7 +49,8 @@ export const photos = {
 /** Sized Unsplash URL (auto WebP/AVIF, cropped). */
 export const photoUrl = (key, w, h) => {
   const p = photos[key];
-  const crop = p.focus === 'top' ? '&crop=top' : '';
+  // Crop around faces when there are any (imgix), else keep the chosen focus.
+  const crop = `&crop=faces,${p.focus === 'top' ? 'top' : 'center'}`;
   return `https://images.unsplash.com/${p.id}?auto=format&fit=crop&q=70&w=${w}${h ? `&h=${h}` : ''}${crop}`;
 };
 
