@@ -13,6 +13,7 @@ export type DrawEntries = V['my_draw_entries']['Row'];
 export type Consent = V['my_consents']['Row'];
 export type Offer = T['offers']['Row'] & { partners: { name: string; category: string } | null };
 export type LoyaltyRule = T['loyalty_rules']['Row'];
+export type Pass = T['pass_products']['Row'];
 
 export const db = createDb(SUPABASE_URL, SUPABASE_KEY);
 
@@ -22,6 +23,7 @@ export const app = $state({
   profile: null as Profile | null,
   membership: null as Membership | null,
   tiers: [] as Tier[],
+  passes: [] as Pass[],
   loyalty: [] as LoyaltyRule[],
   giveaways: [] as Giveaway[],
   entries: [] as DrawEntries[],
@@ -31,13 +33,15 @@ export const app = $state({
 });
 
 export async function loadPublic() {
-  const [t, l, g] = await Promise.all([
+  const [t, l, g, p] = await Promise.all([
     db.from('membership_tiers').select('*').eq('active', true).order('sort_order'),
     db.from('loyalty_rules').select('*').eq('version', 1).order('min_streak_months'),
     db.from('giveaways').select('*').in('status', ['scheduled', 'open', 'closed', 'frozen', 'drawn', 'verified', 'published'])
       .order('draw_at', { ascending: true }),
+    db.from('pass_products').select('*').eq('active', true).order('price_cents'),
   ]);
   app.tiers = t.data ?? [];
+  app.passes = p.data ?? [];
   app.loyalty = l.data ?? [];
   app.giveaways = g.data ?? [];
 }

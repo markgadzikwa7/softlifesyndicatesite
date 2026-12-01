@@ -37,9 +37,9 @@ export const photos = {
     credit: 'Soft Life Syndicate (AI-generated illustration)', focus: 'center',
   },
   dining: {
-    id: 'photo-1681641092941-b1acee507ee0',
-    alt: 'A mixed group of friends laughing over drinks at a dinner bar',
-    credit: 'OurWhisky Foundation', page: 'https://unsplash.com/photos/N7lT_n1wxPQ', focus: 'center',
+    local: 'dining-maboneng',
+    alt: 'Friends laughing over shared plates at a warehouse restaurant in a Joburg arts district',
+    credit: 'Soft Life Syndicate (AI-generated illustration)', focus: 'center',
   },
   couple: {
     id: 'photo-1593066649113-f06dd77811df',
@@ -52,9 +52,9 @@ export const photos = {
     credit: 'Elle Hughes', page: 'https://unsplash.com/photos/hErgu3X7gvY', focus: 'center',
   },
   winelands: {
-    id: 'photo-1704037180905-d8c5bc1b1cdc',
-    alt: 'Vineyards and mountains in Stellenbosch, Western Cape',
-    credit: 'Matthias Wesselmann', page: 'https://unsplash.com/photos/gTL2Xhpnf3E', focus: 'center',
+    local: 'winelands-couple',
+    alt: 'A couple toasting with wine on a Winelands estate terrace below the mountains',
+    credit: 'Soft Life Syndicate (AI-generated illustration)', focus: 'center',
   },
   major: {
     local: 'gym-trainer',

@@ -32,7 +32,8 @@ for (const f of pages) {
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) =>
   e.isDirectory() ? walk(join(d, e.name)) : /\.(svelte|ts)$/.test(e.name) ? [join(d, e.name)] : []);
 for (const f of walk('apps/portal/src')) {
-  const text = readFileSync(f, 'utf8').replace(/<svg[\s\S]*?<\/svg>/g, '');
+  // Lines marked `// match-only` are keyword lists the concierge matches against and never displays.
+  const text = readFileSync(f, 'utf8').replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/^.*\/\/ match-only.*$/gm, '');
   for (const re of banned) {
     const m = text.match(re);
     if (m) { console.error(`✗ ${f}: banned wording "${m[0]}"`); fail++; }

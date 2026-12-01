@@ -5,7 +5,8 @@
   import { expoOut } from 'svelte/easing';
   import { app, currentDraw } from '../lib/store.svelte';
   import { projected, sast } from '../lib/entries';
-  import { rand, LINKS } from '../lib/config';
+  import { rand } from '../lib/config';
+  import { reply, byId, type Ctx, type Intent } from '../lib/concierge';
   import { motionOK } from '../lib/motion';
   import RotatingHint from '../lib/RotatingHint.svelte';
   import Icon from '../lib/Icon.svelte';
@@ -20,34 +21,20 @@
   const hour = Number(new Date().toLocaleString('en-ZA', { timeZone: 'Africa/Johannesburg', hour: '2-digit', hour12: false }));
   const greet = hour < 12 ? 'Morning' : hour < 18 ? 'Afternoon' : 'Evening';
 
-  const QA: [string, () => string][] = [
-    ['When does the Major close?', () => {
-      const d = currentDraw();
-      if (!d) return 'The first Major hasn’t been announced yet. Its prize, dates and rules are published before entries open, and every active member is entered automatically.';
-      const p = projected(app.membership, app.tiers, app.loyalty);
-      return `${d.title} closes ${sast(d.closes_at)}, with the live draw on ${sast(d.draw_at)}.` + (p ? ` You have ${p.total} projected entries.` : '');
-    }],
-    ['How much is membership?', () =>
-      app.tiers.map((t) => `${t.name} ${rand(t.price_monthly_cents)} a month`).join(', ') + '. Annual plans cost the same as 10 months. Card payments open soon.'],
-    ['How does the draw work?', () =>
-      'The draw seed is published before entries open and a public randomness beacon is fixed before close. At close the entry list is frozen in a tamper-evident ledger, and an independent auditor checks the result. Anyone can re-run the verification.'],
-    ['Can I enter without paying?', () =>
-      `Yes. There’s always a free entry route at ${location.origin}${LINKS.freeEntry}. Membership is for the perks; entries are a free bonus.`],
-    ['How do I cancel?', () => 'Cancel any time under Me. Your membership runs until the end of the period you’ve paid for.'],
-    ['What do you do with my data?', () =>
-      'We follow POPIA. Partners only ever see totals, never your name or contact details, unless you choose to share them under Me › Your choices.'],
-    ['How does my streak grow?', () =>
-      'Every paid month adds 10% to your Major entries, up to 2.0× at month 11. Miss a payment and you have a 7-day grace period before the streak is affected.'],
-    ['Which partners are live?', () =>
-      app.offers.length ? `There are ${app.offers.length} live perks right now. Open Perks to browse them by category.` :
-      'We’re signing our first South African partners in fitness, dining, fashion, tech, travel and auto. They’ll appear in Perks the moment they go live.'],
-    ['Why verify my phone?', () =>
-      'A verified South African mobile number keeps the draw fair: one person, one account. It’s only needed for Major entries.'],
-    ['Find a gym deal near me', () =>
-      'Gym partners are being signed now. Once they’re live I’ll be able to find member prices near you.'],
-  ];
-  const rowA = QA.slice(0, 5), rowB = QA.slice(5);
-  const hints = ['Find a gym deal near me', 'When does the Major close?', 'How does my streak grow?', 'Can I enter without paying?'];
+  const ctx = (): Ctx => {
+    const d = currentDraw();
+    return {
+      firstName: app.profile?.first_name, signedIn: !!app.session, tiers: app.tiers, passes: app.passes,
+      draw: d ? { title: d.title, closes_at: d.closes_at, draw_at: d.draw_at } : null,
+      projected: projected(app.membership, app.tiers, app.loyalty), memberStatus: app.membership?.status ?? null,
+      offersLive: app.offers.length, phoneVerified: !!app.profile?.phone_verified_at, rand, sast, origin: location.origin,
+    };
+  };
+  // Drifting idea chips: the questions members ask most.
+  const rowA = ['draw_when', 'prizes', 'price', 'passes', 'free', 'flash'].map((id) => byId[id]);
+  const rowB = ['streak', 'fair', 'near', 'privacy', 'missed', 'become_partner'].map((id) => byId[id]);
+  const hints = ['Find a gym deal near me', 'When is the next Major?', 'How does my streak grow?', 'Can I enter without paying?', 'What are flash prizes?'];
+  let related = $state<Intent[]>([]);
 
   function reveal(text: string) {
     clearInterval(timer);
@@ -61,13 +48,14 @@
     };
     setTimeout(start, motionOK() ? 450 : 0);
   }
-  function ask(label: string, fn: () => string) { asked = label; q = ''; reveal(fn()); }
+  function ask(it: Intent) { asked = it.label; q = ''; related = []; reveal(it.answer(ctx())); }
   function submit(e: Event) {
     e.preventDefault();
     if (!q.trim()) return;
-    const hit = QA.find(([l]) => l.toLowerCase().split(/\W+/).filter((w) => w.length > 3).some((w) => q.toLowerCase().includes(w)));
+    const r = reply(q, ctx());
     asked = q.trim(); q = '';
-    reveal(hit ? hit[1]() : 'The live Concierge launches with our first partners. Until then, try one of the ideas below.');
+    related = r.suggest.map((id) => byId[id]).filter(Boolean);
+    reveal(r.text);
   }
   $effect(() => () => clearInterval(timer));
 </script>
@@ -90,6 +78,11 @@
         {#if thinking}<span class="dots" aria-label="Thinking"><i></i><i></i><i></i></span>
         {:else}{shown}{#if shown !== full}<span class="caret"></span>{/if}{/if}
       </div>
+      {#if related.length && shown === full && !thinking}
+        <div class="related" in:fade={{ duration: 300 }}>
+          {#each related as it}<button class="sugg" onclick={() => ask(it)}>{it.label}</button>{/each}
+        </div>
+      {/if}
     {/key}
   </div>
 {/if}
@@ -99,8 +92,8 @@
   {#each [rowA, rowB] as row, r}
     <div class="track" class:rev={r === 1}>
       {#each [0, 1] as copy}
-        {#each row as [label, fn]}
-          <button class="sugg" tabindex={copy ? -1 : 0} aria-hidden={copy ? 'true' : undefined} onclick={() => ask(label, fn)}>{label}</button>
+        {#each row as it}
+          <button class="sugg" tabindex={copy ? -1 : 0} aria-hidden={copy ? 'true' : undefined} onclick={() => ask(it)}>{it.label}</button>
         {/each}
       {/each}
     </div>
@@ -123,6 +116,8 @@
   .dots { display: inline-flex; gap: 5px; padding: 4px 0; }
   .dots i { width: 7px; height: 7px; border-radius: 50%; background: #B9B2A4; animation: bob 1s ease-in-out infinite; }
   .dots i:nth-child(2) { animation-delay: .15s; } .dots i:nth-child(3) { animation-delay: .3s; }
+  .related { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .related .sugg { white-space: normal; text-align: left; }
   .try { font-size: 14px; margin: 22px 4px 10px; }
   .marquee { display: grid; gap: 10px; margin: 0 -18px; overflow: hidden;
     mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
