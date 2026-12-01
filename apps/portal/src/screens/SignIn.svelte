@@ -36,7 +36,7 @@
 <div class="auth">
   <a href="/" class="authbrand"><Logo width={34} />Soft Life Syndicate</a>
   <figure class="authphoto">
-    <img src={photoUrl(returning ? 'travel' : 'social', 900, 560)} alt={photos[returning ? 'travel' : 'social'].alt} />
+    <img src={photoUrl(returning ? 'travel' : 'friends', 900, 560)} alt={photos[returning ? 'travel' : 'friends'].alt} />
     <figcaption>{returning ? 'Good to have you back.' : 'Live soft. Pay smart.'}</figcaption>
   </figure>
   <div class="card authcard">

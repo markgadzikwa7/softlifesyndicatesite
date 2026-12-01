@@ -39,6 +39,31 @@ export const photos = {
     alt: 'Friends in festive dress smiling together at a celebration',
     credit: 'Eyo Archibong', page: 'https://unsplash.com/photos/QV1He79BVgc', focus: 'top',
   },
+  friends: {
+    id: 'photo-1622352496174-9e1d969b1945',
+    alt: 'Four friends from different backgrounds laughing together at golden hour',
+    credit: 'Crosby Hinze', page: 'https://unsplash.com/photos/EU-Oc9VQHRg', focus: 'center',
+  },
+  dining: {
+    id: 'photo-1681641092941-b1acee507ee0',
+    alt: 'A mixed group of friends laughing over drinks at a dinner bar',
+    credit: 'OurWhisky Foundation', page: 'https://unsplash.com/photos/N7lT_n1wxPQ', focus: 'center',
+  },
+  couple: {
+    id: 'photo-1593066649113-f06dd77811df',
+    alt: 'A couple embracing on a farm at golden hour',
+    credit: 'Sincerely Media', page: 'https://unsplash.com/photos/1-_0dE1l2aQ', focus: 'center',
+  },
+  wine: {
+    id: 'photo-1585803085621-7eea6581caec',
+    alt: 'A man raising a glass of white wine at a tasting',
+    credit: 'Elle Hughes', page: 'https://unsplash.com/photos/hErgu3X7gvY', focus: 'center',
+  },
+  winelands: {
+    id: 'photo-1704037180905-d8c5bc1b1cdc',
+    alt: 'Vineyards and mountains in Stellenbosch, Western Cape',
+    credit: 'Matthias Wesselmann', page: 'https://unsplash.com/photos/gTL2Xhpnf3E', focus: 'center',
+  },
   major: {
     id: 'photo-1649888216899-047093431441',
     alt: 'A woman training in a bright, airy loft gym',

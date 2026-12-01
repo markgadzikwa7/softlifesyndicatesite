@@ -7,14 +7,18 @@ import MemberHead from '../components/MemberHead.astro';
 import DotMap from '../components/DotMap.astro';
 import { PORTAL_URL, SIGNIN_URL, faq, tiers } from '../data/site';
 import { photos, photoUrl, photoSrcset } from '@sls/tokens/photos';
-const tiles = [
-  { key: 'social', label: 'Dining & nights out', line: 'Tables, tastings and rooftops', cls: 't-big' },
-  { key: 'fitness', label: 'Fitness', line: 'Gyms, studios and classes', cls: '' },
-  { key: 'fashion', label: 'Fashion', line: 'Local labels and boutiques', cls: 't-tall' },
-  { key: 'auto', label: 'Auto', line: 'Valets, services and rides', cls: '' },
-  { key: 'travel', label: 'Travel', line: 'Coastal stays and weekends away', cls: 't-wide' },
-  { key: 'wellness', label: 'Wellness', line: 'Spas and self-care', cls: '' },
-  { key: 'celebrate', label: 'Celebrations', line: 'Events and occasions', cls: '' },
+// Floating photo cards around the phone (Popcorn-style). Order = stacking order.
+const floats = [
+  { key: 'friends', tag: 'Nights out', cls: 'f1', w: 640, h: 470 },
+  { key: 'winelands', tag: 'Winelands weekends', cls: 'f2', w: 640, h: 430 },
+  { key: 'dining', tag: 'Dining', cls: 'f3', w: 520, h: 640 },
+  { key: 'fitness', tag: 'Fitness', cls: 'f4', w: 480, h: 600 },
+  { key: 'couple', tag: 'Stays for two', cls: 'f5', w: 400, h: 400 },
+  { key: 'wine', tag: 'Tastings', cls: 'f6', w: 420, h: 340 },
+] as const;
+const cats = [
+  ['Fitness', 'Gyms, studios, classes'], ['Dining', 'Tables and tastings'], ['Winelands', 'Estates and stays'],
+  ['Fashion', 'Local labels'], ['Auto', 'Valets and services'],
 ] as const;
 const from = tiers[0].monthly;
 ---
@@ -61,20 +65,27 @@ const from = tiers[0].monthly;
     <p class="foot-note">*Launch target. Partner names and figures in these previews are placeholders.</p>
   </div></section>
 
-  <!-- LIFESTYLE -->
-  <section class="sec pt0 lifestyle" aria-labelledby="ls-h"><div class="wrap">
-    <div class="ls-head">
-      <h2 id="ls-h">This is the<br />soft life.</h2>
-      <p class="sub">Member prices on the things you already love doing, across South Africa.</p>
-    </div>
-    <div class="mosaic">
-      {tiles.map((t) => (
-        <figure class={`tile ${t.cls}`}>
-          <img src={photoUrl(t.key, 900, 900)} srcset={photoSrcset(t.key, t.cls === 't-wide' ? 0.5 : t.cls === 't-tall' ? 2 : 1, [400, 700, 1000])}
-               sizes="(max-width: 980px) 80vw, 30vw" alt={photos[t.key].alt} loading="lazy" decoding="async" />
-          <figcaption><b>{t.label}</b><span>{t.line}</span></figcaption>
+  <!-- LIFESTYLE: Popcorn sky panel, phone in the middle, photos floating around it -->
+  <section class="sec pt0 lifestyle" aria-labelledby="ls-h"><div class="wrap center">
+    <h2 id="ls-h">This is the<br />soft life.</h2>
+    <p class="sub mt">Member prices on the things you already love doing, from Sandton to Stellenbosch.</p>
+    <div class="softpanel">
+      <div class="cloud" style="left:-60px;top:40px;transform:scale(1.3)"><span></span></div>
+      <div class="cloud" style="right:-80px;bottom:60px;transform:scale(1.5)"><span></span></div>
+      {floats.map((f) => (
+        <figure class={`float ${f.cls}`}>
+          <img src={photoUrl(f.key, f.w, f.h)} srcset={`${photoUrl(f.key, Math.round(f.w / 2), Math.round(f.h / 2))} 1x, ${photoUrl(f.key, f.w, f.h)} 2x`}
+               alt={photos[f.key].alt} loading="lazy" decoding="async" />
+          <figcaption class="tagpill"><i aria-hidden="true">✓</i>{f.tag}</figcaption>
         </figure>
       ))}
+      <Phone class="lsphone" nav label="Illustrative app preview: perks by category">
+        <div class="ph-title left">Perks</div>
+        <div class="ph-label">Member prices on</div>
+        <div class="tile">
+          {cats.map(([c, l]) => (<div class="row"><span>{c}<br /><small class="muted">{l}</small></span><span class="ok">✓</span></div>))}
+        </div>
+      </Phone>
     </div>
     <p class="foot-note">Lifestyle photography for illustration. Partner brands are announced as deals are signed.</p>
   </div></section>

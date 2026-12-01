@@ -2,9 +2,10 @@
   import { app, db, niceError, type Offer } from '../lib/store.svelte';
   import { photos, photoUrl } from '@sls/tokens/photos';
   const soon = [
-    ['fitness', 'Fitness', 'Gyms, studios, classes'], ['social', 'Dining', 'Tables and tastings'],
-    ['fashion', 'Fashion', 'Local labels'], ['auto', 'Auto', 'Valets and services'],
+    ['fitness', 'Fitness', 'Gyms, studios, classes'], ['dining', 'Dining', 'Tables and tastings'],
+    ['winelands', 'Winelands', 'Estates and tastings'], ['fashion', 'Fashion', 'Local labels'],
     ['travel', 'Travel', 'Coastal stays'], ['wellness', 'Wellness', 'Spas and self-care'],
+    ['couple', 'Stays for two', 'Weekends away'], ['auto', 'Auto', 'Valets and services'],
   ] as const;
 
   let { go, reveal }: { go: (t: string) => void; reveal: (title: string, code: string, note: string, url?: string) => void } = $props();
