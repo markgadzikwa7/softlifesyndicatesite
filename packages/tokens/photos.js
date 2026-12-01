@@ -2,6 +2,8 @@
 // (commercial use allowed, no fee, credit not required; we credit anyway on /credits).
 // Hotlinked from images.unsplash.com, as Unsplash asks; img-src allows that host in the CSP.
 // Alt text is written for what each photo shows here, not copied from Unsplash.
+// Entries with `local` are our own AI-generated illustrations, self-hosted from /img/<local>-<w>.jpg
+// (600, 1000, 1600 wide, 16:9). They show no real members, partners or winners.
 
 export const photos = {
   fitness: {
@@ -15,9 +17,9 @@ export const photos = {
     credit: 'Clarke Sanders', page: 'https://unsplash.com/photos/JpCOGj0uIlI', focus: 'center',
   },
   auto: {
-    id: 'photo-1644210856548-76fbeb33fdba',
-    alt: 'A man standing beside a black luxury car',
-    credit: "I'M ZION", page: 'https://unsplash.com/photos/ZTzMyoWSzyg', focus: 'center',
+    local: 'car-keys',
+    alt: 'A smiling man handed the keys to his freshly detailed car',
+    credit: 'Soft Life Syndicate (AI-generated illustration)', focus: 'center',
   },
   wellness: {
     id: 'photo-1677682692998-7db8c3245bc9',
@@ -30,9 +32,9 @@ export const photos = {
     credit: 'Sophie de Klerk', page: 'https://unsplash.com/photos/sd2PgusmQLw', focus: 'center',
   },
   friends: {
-    id: 'photo-1622352496174-9e1d969b1945',
-    alt: 'Four friends from different backgrounds laughing together at golden hour',
-    credit: 'Crosby Hinze', page: 'https://unsplash.com/photos/EU-Oc9VQHRg', focus: 'center',
+    local: 'rooftop-joburg',
+    alt: 'Friends from different backgrounds laughing on a Johannesburg rooftop at sunset',
+    credit: 'Soft Life Syndicate (AI-generated illustration)', focus: 'center',
   },
   dining: {
     id: 'photo-1681641092941-b1acee507ee0',
@@ -55,14 +57,14 @@ export const photos = {
     credit: 'Matthias Wesselmann', page: 'https://unsplash.com/photos/gTL2Xhpnf3E', focus: 'center',
   },
   major: {
-    id: 'photo-1758448756350-3d0eec02ba37',
-    alt: 'A premium gym with warm wood, high-end equipment and a city skyline view',
-    credit: 'Aalo Lens', page: 'https://unsplash.com/photos/fuyulf8cNmg', focus: 'center',
+    local: 'gym-trainer',
+    alt: 'A woman training with a personal trainer in a bright, high-end gym',
+    credit: 'Soft Life Syndicate (AI-generated illustration)', focus: 'center',
   },
   phone: {
-    id: 'photo-1761839922047-fc58829aab61',
-    alt: 'A new iPhone resting on its white box',
-    credit: 'wang binghua', page: 'https://unsplash.com/photos/Yk5HxmdyqII', focus: 'center',
+    id: 'photo-1757710436034-f1d7372ec1be',
+    alt: 'The front and back of a new Pro iPhone in orange',
+    credit: 'Igor Omilaev', page: 'https://unsplash.com/photos/X4S-G_Q9U9g', focus: 'center',
   },
   safari: {
     id: 'photo-1667987566780-3b31fa5485c8',
@@ -77,8 +79,15 @@ export const photos = {
 };
 
 /** Sized Unsplash URL (auto WebP/AVIF, cropped). */
+const LOCAL_WIDTHS = [600, 1000, 1600];
 export const photoUrl = (key, w, h) => {
   const p = photos[key];
+  if (p.local) {
+    // Pick the smallest self-hosted size that covers the request (callers crop with object-fit/background-size).
+    const need = Math.max(w, h ? Math.round(h * 16 / 9) : 0);
+    const size = LOCAL_WIDTHS.find((x) => x >= need) ?? LOCAL_WIDTHS[LOCAL_WIDTHS.length - 1];
+    return `/img/${p.local}-${size}.jpg`;
+  }
   // Crop around faces when there are any (imgix), else keep the chosen focus.
   const crop = `&crop=faces,${p.focus === 'top' ? 'top' : 'center'}`;
   return `https://images.unsplash.com/${p.id}?auto=format&fit=crop&q=70&w=${w}${h ? `&h=${h}` : ''}${crop}`;
@@ -86,4 +95,4 @@ export const photoUrl = (key, w, h) => {
 
 /** srcset for responsive images at a given aspect ratio (h/w). */
 export const photoSrcset = (key, ratio, widths = [400, 700, 1000, 1400]) =>
-  widths.map((w) => `${photoUrl(key, w, Math.round(w * ratio))} ${w}w`).join(', ');
+  photos[key].local ? LOCAL_WIDTHS.map((w) => `/img/${photos[key].local}-${w}.jpg ${w}w`).join(', ') : widths.map((w) => `${photoUrl(key, w, Math.round(w * ratio))} ${w}w`).join(', ');

@@ -2,14 +2,14 @@
 // Example-prize carousel for The Major section. Scroll-snap does the work (swipe on mobile);
 // the small script adds arrows, dots and a gentle auto-advance that pauses on hover/focus,
 // when the tab is hidden, and never runs under prefers-reduced-motion.
-import { photos, photoUrl } from '@sls/tokens/photos';
+import { photos, photoUrl, photoSrcset } from '@sls/tokens/photos';
 import { examplePrizes } from '@sls/tokens/prizes';
 ---
 <div class="prizes" data-carousel aria-roledescription="carousel" aria-label="Example prizes">
   <div class="prize-track" tabindex="0">
     {examplePrizes.map((p, i) => (
       <figure class="prize-card" aria-roledescription="slide" aria-label={`${i + 1} of ${examplePrizes.length}`}>
-        <img src={photoUrl(p.key, 1200, 640)} srcset={`${photoUrl(p.key, 700, 373)} 700w, ${photoUrl(p.key, 1200, 640)} 1200w, ${photoUrl(p.key, 1600, 853)} 1600w`}
+        <img src={photoUrl(p.key, 1200, 640)} srcset={photoSrcset(p.key, 640 / 1200, [700, 1200, 1600])}
              sizes="(max-width: 980px) 86vw, 780px" alt={photos[p.key].alt} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
         <figcaption><span class="chip">Example prize</span><b>{p.title}</b><span class="line">{p.line}</span></figcaption>
       </figure>

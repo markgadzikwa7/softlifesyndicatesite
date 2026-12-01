@@ -6,6 +6,7 @@ import Phone from '../components/Phone.astro';
 import MemberHead from '../components/MemberHead.astro';
 import DotMap from '../components/DotMap.astro';
 import PrizeCarousel from '../components/PrizeCarousel.astro';
+import FlashPrizes from '../components/FlashPrizes.astro';
 import { PORTAL_URL, SIGNIN_URL, faq, tiers } from '../data/site';
 import { photos, photoUrl, photoSrcset } from '@sls/tokens/photos';
 // Floating photo cards around the phone (Popcorn-style). Order = stacking order.
@@ -60,7 +61,7 @@ const from = tiers[0].monthly;
   <section class="sec pt0"><div class="wrap">
     <div class="feats">
       <div><div class="bub"><Icon name="tag" /></div><h3>Member prices,<br />instantly</h3></div>
-      <div><div class="bub"><Icon name="store" /></div><h3>200+ partner brands<br />by the end of 2028*</h3></div>
+      <div><div class="bub"><Icon name="store" /></div><h3>200+ partner brands<br />by the end of 2027*</h3></div>
       <div><div class="bub"><Icon name="sun" /></div><h3>The Major, free<br />with membership</h3></div>
     </div>
     <p class="foot-note">*Our target. We’re always expanding our network. <a href="/partners">Are you a brand? Partner with us</a>.<br />Names and figures in app previews are illustrative, not real partners or members.</p>
@@ -147,7 +148,7 @@ const from = tiers[0].monthly;
     <div class="cloud" style="right:-110px;top:30px;transform:scale(1.2)"><span></span></div>
     <div class="wrap center">
       <h2>The Major.<br />Free with membership.</h2>
-      <p class="sub mt">Prizes like six months at a luxury gym, the latest iPhone, a safari escape or a brand-new car. Every member is entered automatically.</p>
+      <p class="sub mt">Prizes like six months at a luxury gym, an iPhone 18 Pro Max, a safari escape or a brand-new car. Every member is entered automatically.</p>
       <PrizeCarousel />
       <div class="verify">
         <div><span class="n">1</span><h4>Committed</h4><p>The draw seed is published before entries open, so nobody can change it later.</p></div>
@@ -157,6 +158,8 @@ const from = tiers[0].monthly;
       <p class="foot-note">18+ SA residents. Entries are complimentary with membership or pass. <a href="/free-entry">Free entry route available</a>.</p>
     </div>
   </section>
+
+  <FlashPrizes />
 
   <!-- HUMANS -->
   <section class="sec"><div class="wrap center">

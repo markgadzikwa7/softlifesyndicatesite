@@ -1,0 +1,54 @@
+---
+// Flash prizes: smaller everyday-luxury vouchers drawn between the Majors.
+// Retailer names are text only (no logos): they say where a voucher can be used, not who sponsors it.
+const flash = [
+  { icon: 'fuel', title: 'Fuel vouchers', value: 'R500 to R2,000', where: ['Engen', 'Shell', 'Astron Energy', 'BP', 'TotalEnergies', 'Sasol'] },
+  { icon: 'cart', title: 'Grocery vouchers', value: 'R500 to R2,500', where: ['Checkers', 'Woolworths Food', 'Pick n Pay', 'SPAR'] },
+  { icon: 'bag', title: 'Online shopping', value: 'R500 to R3,000', where: ['Takealot', 'Superbalist', 'Bash'] },
+  { icon: 'food', title: 'Takeaways & delivery', value: 'R300 to R1,000', where: ['Uber Eats', 'Mr D', 'Checkers Sixty60'] },
+  { icon: 'signal', title: 'Data & airtime', value: 'R250 to R1,000', where: ['Vodacom', 'MTN', 'Telkom', 'Cell C'] },
+];
+const paths: Record<string, string> = {
+  fuel: 'M4 20V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v15M3 20h13M7 7h5M15 9h1.5a1.5 1.5 0 0 1 1.5 1.5V16a1.5 1.5 0 0 0 3 0V8.5L18 6',
+  cart: 'M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.3h8.2a1.5 1.5 0 0 0 1.5-1.2L20 8H6.2M9.5 20.5h.01M17 20.5h.01',
+  bag: 'M5 8h14l-1 12H6L5 8Zm4 0V6.5a3 3 0 0 1 6 0V8',
+  food: 'M4 11h16a8 8 0 0 1-16 0Zm3-4c0-1.5 1-1.5 1-3M12 7c0-1.5 1-1.5 1-3M17 7c0-1.5 1-1.5 1-3',
+  signal: 'M4 20v-3M9 20v-7M14 20V9M19 20V5',
+};
+---
+<section class="sec pt0 flash" id="flash" aria-labelledby="flash-h">
+  <div class="wrap center">
+    <span class="badge">Between the Majors</span>
+    <h2 id="flash-h" class="mt">Flash prizes.<br />Little luxuries, more often.</h2>
+    <p class="sub mt">Smaller drops that land between the big ones: a full tank, a stocked fridge, a payday treat. Members are entered automatically, same as The Major.</p>
+    <div class="flash-row">
+      {flash.map((f) => (
+        <article class="flash-card">
+          <div class="bub"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={paths[f.icon]} /></svg></div>
+          <h3>{f.title}</h3>
+          <p class="val">Example value {f.value}</p>
+          <p class="where">{f.where.join(' · ')}</p>
+        </article>
+      ))}
+    </div>
+    <p class="foot-note">Example prizes. Each flash draw’s prize and value are set in its published rules. Vouchers are bought by Soft Life Syndicate; the retailers named are where they can be used, not sponsors or partners.</p>
+  </div>
+</section>
+
+<style>
+  .flash-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 40px; text-align: left; }
+  .flash-card { background: #fff; border-radius: 26px; padding: 26px 22px 24px; box-shadow: 0 14px 34px rgba(27, 46, 34, .07); display: flex; flex-direction: column; gap: 8px;
+    transition: transform .5s cubic-bezier(.16, 1, .3, 1), box-shadow .5s; }
+  .flash-card:hover { transform: translateY(-4px); box-shadow: 0 22px 44px rgba(27, 46, 34, .11); }
+  .flash-card .bub { width: 52px; height: 52px; margin: 0 0 8px; display: grid; place-items: center; color: var(--club); }
+  .flash-card h3 { font-size: 22px; line-height: 1.15; }
+  .val { font-size: 14px; font-weight: 700; color: var(--savings); }
+  .where { font-size: 14px; line-height: 1.5; color: var(--muted); }
+  @media (max-width: 1100px) { .flash-row { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 980px) {
+    .flash-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 32px -24px 0; padding: 4px 24px 14px; gap: 12px; }
+    .flash-row::-webkit-scrollbar { display: none; }
+    .flash-card { flex: 0 0 72%; scroll-snap-align: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { .flash-card { transition: none; } }
+</style>
