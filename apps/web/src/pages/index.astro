@@ -5,7 +5,17 @@ import Icon from '../components/Icon.astro';
 import Phone from '../components/Phone.astro';
 import MemberHead from '../components/MemberHead.astro';
 import DotMap from '../components/DotMap.astro';
-import { PORTAL_URL, faq, tiers } from '../data/site';
+import { PORTAL_URL, SIGNIN_URL, faq, tiers } from '../data/site';
+import { photos, photoUrl, photoSrcset } from '@sls/tokens/photos';
+const tiles = [
+  { key: 'social', label: 'Dining & nights out', line: 'Tables, tastings and rooftops', cls: 't-big' },
+  { key: 'fitness', label: 'Fitness', line: 'Gyms, studios and classes', cls: '' },
+  { key: 'fashion', label: 'Fashion', line: 'Local labels and boutiques', cls: 't-tall' },
+  { key: 'auto', label: 'Auto', line: 'Valets, services and rides', cls: '' },
+  { key: 'travel', label: 'Travel', line: 'Coastal stays and weekends away', cls: 't-wide' },
+  { key: 'wellness', label: 'Wellness', line: 'Spas and self-care', cls: '' },
+  { key: 'celebrate', label: 'Celebrations', line: 'Events and occasions', cls: '' },
+] as const;
 const from = tiers[0].monthly;
 ---
 <Base>
@@ -16,6 +26,7 @@ const from = tiers[0].monthly;
       <h1>Live soft.<br />Pay smart.</h1>
       <p class="sub">Member prices at South African brands from R{from} a month. No medical aid, no bank switch, no red tape.</p>
       <a href={PORTAL_URL} class="pillbtn">Join the Syndicate</a>
+      <p class="member-line">Already a member? <a href={SIGNIN_URL}>Sign in</a></p>
     </div>
     <div class="stage">
       <div class="glow"></div>
@@ -48,6 +59,24 @@ const from = tiers[0].monthly;
       <div><div class="bub"><Icon name="sun" /></div><h3>The Major, free<br />with membership</h3></div>
     </div>
     <p class="foot-note">*Launch target. Partner names and figures in these previews are placeholders.</p>
+  </div></section>
+
+  <!-- LIFESTYLE -->
+  <section class="sec pt0 lifestyle" aria-labelledby="ls-h"><div class="wrap">
+    <div class="ls-head">
+      <h2 id="ls-h">This is the<br />soft life.</h2>
+      <p class="sub">Member prices on the things you already love doing, across South Africa.</p>
+    </div>
+    <div class="mosaic">
+      {tiles.map((t) => (
+        <figure class={`tile ${t.cls}`}>
+          <img src={photoUrl(t.key, 900, 900)} srcset={photoSrcset(t.key, t.cls === 't-wide' ? 0.5 : t.cls === 't-tall' ? 2 : 1, [400, 700, 1000])}
+               sizes="(max-width: 980px) 80vw, 30vw" alt={photos[t.key].alt} loading="lazy" decoding="async" />
+          <figcaption><b>{t.label}</b><span>{t.line}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+    <p class="foot-note">Lifestyle photography for illustration. Partner brands are announced as deals are signed.</p>
   </div></section>
 
   <!-- WHY -->
@@ -107,6 +136,11 @@ const from = tiers[0].monthly;
     <div class="wrap center">
       <h2>The Major.<br />Free with membership.</h2>
       <p class="sub mt">Prizes like six months at a luxury gym, a new phone or a weekend away. Every member is entered automatically.</p>
+      <figure class="prize">
+        <img src={photoUrl('major', 1200, 600)} srcset={photoSrcset('major', 0.5, [600, 900, 1200, 1600])} sizes="(max-width: 980px) 92vw, 780px"
+             alt={photos.major.alt} loading="lazy" decoding="async" />
+        <figcaption><span class="chip">Example prize</span>Six months at a luxury gym</figcaption>
+      </figure>
       <div class="verify">
         <div><span class="n">1</span><h4>Committed</h4><p>The draw seed is published before entries open, so nobody can change it later.</p></div>
         <div><span class="n">2</span><h4>Drawn live</h4><p>A public randomness beacon picks the result on stream, at the time set in the rules.</p></div>

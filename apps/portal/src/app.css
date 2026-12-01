@@ -218,3 +218,28 @@ button.card:hover, .perk:hover { transform: translateY(-3px); box-shadow: 0 16px
   .pill .indicator, .toptabs .indicator, .mcard, .ring .arc { transition: none; }
   .wallet:hover .mcard { transform: none; }
 }
+
+/* ================= Lifestyle photography ================= */
+.authbrand{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:17px;letter-spacing:-.03em;text-decoration:none;margin:8px 0 16px}
+.authphoto{position:relative;margin:0 0 -40px;border-radius:26px;overflow:hidden;aspect-ratio:16/10;box-shadow:0 18px 40px rgba(27,46,34,.18);animation:rise .8s cubic-bezier(.16,1,.3,1) both}
+.authphoto img{width:100%;height:100%;object-fit:cover;display:block}
+.authphoto figcaption{position:absolute;inset:auto 0 0;padding:40px 20px 56px;color:#fff;font-family:var(--serif);font-size:26px;letter-spacing:-.02em;background:linear-gradient(180deg,transparent,rgba(20,24,20,.6))}
+.authcard{position:relative;animation:rise .8s .1s cubic-bezier(.16,1,.3,1) both}
+.photo-card{position:relative;overflow:hidden;isolation:isolate}
+.photo-card::before{content:"";position:absolute;inset:0;background:var(--bg) center/cover;z-index:-2;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.photo-card::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(27,46,34,.55),rgba(18,32,25,.92) 70%);z-index:-1}
+.photo-card:hover::before{transform:scale(1.05)}
+.hero-photo{position:relative;margin:8px 0 6px;border-radius:24px;overflow:hidden;aspect-ratio:5/2;box-shadow:0 14px 34px rgba(27,46,34,.14)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-photo figcaption{position:absolute;inset:auto 0 0;padding:34px 18px 16px;color:#fff;font-family:var(--serif);font-size:22px;letter-spacing:-.02em;
+  background:linear-gradient(180deg,transparent,rgba(20,24,20,.62));display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.chip{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:rgba(242,237,227,.92);color:var(--club);padding:4px 9px;border-radius:999px;font-weight:700}
+.cats-soon{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat-tile{position:relative;margin:0;border-radius:20px;overflow:hidden;aspect-ratio:1}
+.cat-tile img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9)}
+.cat-tile figcaption{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;color:#fff;background:linear-gradient(180deg,rgba(20,24,20,0) 40%,rgba(20,24,20,.7))}
+.cat-tile b{font-family:var(--serif);font-weight:400;font-size:21px;letter-spacing:-.02em}
+.cat-tile span{font-size:12.5px;opacity:.9}
+.cat-tile i{position:absolute;top:10px;left:10px;font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:rgba(242,237,227,.92);color:var(--club);padding:4px 8px;border-radius:999px}
+@media (min-width:900px){ .cats-soon{grid-template-columns:repeat(3,1fr)} .hero-photo{aspect-ratio:3/1} .authphoto{aspect-ratio:16/9} }
+@media (prefers-reduced-motion:reduce){ .authphoto,.authcard{animation:none} .photo-card::before{transition:none} }

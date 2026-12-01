@@ -7,7 +7,11 @@
   "exports": {
     ".": "./tokens.js",
     "./tokens.css": "./tokens.css",
-    "./fonts.css": "./fonts.css"
+    "./fonts.css": "./fonts.css",
+    "./photos": {
+      "types": "./photos.d.ts",
+      "default": "./photos.js"
+    }
   },
   "scripts": {
     "build": "node build.mjs"

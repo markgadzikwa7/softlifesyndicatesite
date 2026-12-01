@@ -5,6 +5,7 @@
   import Icon from '../lib/Icon.svelte';
   import DrawFooter from '../lib/DrawFooter.svelte';
   import RotatingHint from '../lib/RotatingHint.svelte';
+  import { photoUrl } from '@sls/tokens/photos';
 
   let { go, openSheet }: { go: (t: string) => void; openSheet: (s: string) => void } = $props();
 
@@ -72,7 +73,7 @@
       </div>
     {/if}
 
-    <button class="card dark" style="text-align:left" onclick={() => go('major')}>
+    <button class="card dark photo-card" style="text-align:left;--bg:url({photoUrl('major', 900, 600)})" onclick={() => go('major')}>
       <div style="display:flex;justify-content:space-between" class="eyebrow"><span>{draw ? draw.title : 'The Major'}</span><span>Free with membership</span></div>
       {#if draw && cd}
         <h3 style="font-size:24px;margin:8px 0 4px">{draw.prize_description}</h3>

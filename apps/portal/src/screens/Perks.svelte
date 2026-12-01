@@ -1,5 +1,11 @@
 <script lang="ts">
   import { app, db, niceError, type Offer } from '../lib/store.svelte';
+  import { photos, photoUrl } from '@sls/tokens/photos';
+  const soon = [
+    ['fitness', 'Fitness', 'Gyms, studios, classes'], ['social', 'Dining', 'Tables and tastings'],
+    ['fashion', 'Fashion', 'Local labels'], ['auto', 'Auto', 'Valets and services'],
+    ['travel', 'Travel', 'Coastal stays'], ['wellness', 'Wellness', 'Spas and self-care'],
+  ] as const;
 
   let { go, reveal }: { go: (t: string) => void; reveal: (title: string, code: string, note: string, url?: string) => void } = $props();
 
@@ -40,14 +46,24 @@
       </button>
     {/each}
   </div>
-{:else if !hasAccess}
-  <div class="card empty">
+{:else}
+  <div class="cats-soon">
+    {#each soon as [key, label, line]}
+      <figure class="cat-tile">
+        <img src={photoUrl(key, 600, 600)} alt={photos[key].alt} loading="lazy" />
+        <figcaption><b>{label}</b><span>{line}</span><i>Coming soon</i></figcaption>
+      </figure>
+    {/each}
+  </div>
+{/if}
+{#if !app.offers.length && !hasAccess}
+  <div class="card empty" style="margin-top:12px">
     <h3>Perks unlock with membership</h3>
     <p>We’re signing our first South African partners in fitness, dining, fashion, tech, travel and auto. Founding members get in first.</p>
     <button class="cta soft" style="margin-top:16px;max-width:280px" onclick={() => go('me')}>See memberships</button>
   </div>
-{:else}
-  <div class="card empty">
+{:else if !app.offers.length}
+  <div class="card empty" style="margin-top:12px">
     <h3>First partners landing soon</h3>
     <p>Your membership is active. New perks appear here the moment each partner goes live.</p>
   </div>

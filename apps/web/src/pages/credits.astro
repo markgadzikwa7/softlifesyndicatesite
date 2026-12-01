@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { photos } from '@sls/tokens/photos';
+---
+<Base title="Photo credits | Soft Life Syndicate">
+  <article class="page">
+    <h1>Photo credits</h1>
+    <p>Lifestyle photography on this site and in the member app comes from Unsplash and is used under the Unsplash License. Thank you to these photographers.</p>
+    <ul>
+      {Object.values(photos).map((p) => (<li><a href={p.page} rel="noopener" target="_blank">{p.alt}</a> · photo by {p.credit}</li>))}
+    </ul>
+    <p>The people pictured are not members, partners or winners, and the photos do not show partner venues.</p>
+  </article>
+</Base>

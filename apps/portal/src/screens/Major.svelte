@@ -3,6 +3,7 @@
   import { projected, countdown, sast } from '../lib/entries';
   import Icon from '../lib/Icon.svelte';
   import DrawFooter from '../lib/DrawFooter.svelte';
+  import { photos, photoUrl } from '@sls/tokens/photos';
 
   let { openSheet }: { openSheet: (s: string) => void } = $props();
 
@@ -35,6 +36,10 @@
   ]);
 </script>
 
+<figure class="hero-photo">
+  <img src={photoUrl('major', 1400, 560)} alt={photos.major.alt} />
+  <figcaption><span class="chip">{draw ? 'This draw' : 'Example prize'}</span>{draw ? draw.prize_description : 'Six months at a luxury gym'}</figcaption>
+</figure>
 {#if draw && cd}
   <h1 class="title">{draw.title}</h1>
   <p class="lead">{draw.prize_description}. Your entries come free with your membership.</p>

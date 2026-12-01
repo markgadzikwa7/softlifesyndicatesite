@@ -3,6 +3,8 @@
 
 // Where "Join" and app links go: the member portal, served from /app on this same site.
 export const PORTAL_URL: string = import.meta.env.PUBLIC_PORTAL_URL || '/app/';
+// Same portal; ?signin switches the first screen to "Welcome back" wording.
+export const SIGNIN_URL = PORTAL_URL + '?signin';
 
 // Pre-launch: no live draw yet, so the footer gives no dates. When a giveaway is
 // scheduled, fill this in (later it will be read from Supabase `giveaways`).

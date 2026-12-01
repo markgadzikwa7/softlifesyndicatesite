@@ -2,6 +2,9 @@
   import { sendEmailCode, verifyEmailCode } from '@sls/db';
   import { db, niceError } from '../lib/store.svelte';
   import Logo from '../lib/Logo.svelte';
+  import { photos, photoUrl } from '@sls/tokens/photos';
+
+  const returning = new URLSearchParams(location.search).has('signin');
 
   let email = $state('');
   let code = $state('');
@@ -31,16 +34,20 @@
 </script>
 
 <div class="auth">
-  <div style="text-align:center;margin:24px 0 20px"><Logo width={64} /></div>
-  <div class="card">
+  <a href="/" class="authbrand"><Logo width={34} />Soft Life Syndicate</a>
+  <figure class="authphoto">
+    <img src={photoUrl(returning ? 'travel' : 'social', 900, 560)} alt={photos[returning ? 'travel' : 'social'].alt} />
+    <figcaption>{returning ? 'Good to have you back.' : 'Live soft. Pay smart.'}</figcaption>
+  </figure>
+  <div class="card authcard">
     {#if step === 'email'}
-      <h1 class="serif" style="font-size:32px;line-height:1.1;margin-bottom:8px">Join or sign in</h1>
-      <p class="muted" style="font-size:15px;margin-bottom:20px">No password. We’ll email you a 6-digit code.</p>
+      <h1 class="serif" style="font-size:32px;line-height:1.1;margin-bottom:8px">{returning ? 'Welcome back' : 'Join or sign in'}</h1>
+      <p class="muted" style="font-size:15px;margin-bottom:20px">{returning ? 'Sign in with the email you joined with. No password: we’ll email you a 6-digit code.' : 'No password. We’ll email you a 6-digit code. New here? The same code creates your account.'}</p>
       {#if error}<div class="err" role="alert">{error}</div>{/if}
       <form onsubmit={send}>
         <label class="field"><span>Email</span>
           <input type="email" autocomplete="email" inputmode="email" required bind:value={email} placeholder="you@example.co.za" /></label>
-        <button class="cta" disabled={busy || !email}>{busy ? 'Sending…' : 'Send my code'}</button>
+        <button class="cta" disabled={busy || !email}>{busy ? 'Sending…' : returning ? 'Send my sign-in code' : 'Send my code'}</button>
       </form>
     {:else}
       <h1 class="serif" style="font-size:32px;line-height:1.1;margin-bottom:8px">Check your email</h1>
@@ -54,5 +61,7 @@
       <button class="cta ghost" onclick={() => { step = 'email'; code = ''; error = ''; }}>Use a different email</button>
     {/if}
   </div>
-  <p class="foot" style="text-align:center">By continuing you agree to receive sign-in emails. <a href="/">Back to the site</a></p>
+  <p class="foot" style="text-align:center">
+    {#if returning}New here? <a href="/app/">Join the Syndicate</a>{:else}Already a member? <a href="/app/?signin">Sign in</a>{/if}
+    · <a href="/">Back to the site</a></p>
 </div>

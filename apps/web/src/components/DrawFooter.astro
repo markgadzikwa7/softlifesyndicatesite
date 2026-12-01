@@ -1,14 +1,41 @@
 ---
 // Draw footer. Guardrail: must appear on EVERY surface that mentions a draw.
-// It is rendered by the Base layout, so every page gets it.
+// Rendered by the Base layout, so every page gets it. On mobile it tucks into a small pill
+// (bottom left) once the visitor scrolls past the first screen; one tap opens the full terms.
 import { nextDraw } from '../data/site';
 ---
-<div class="legal" role="contentinfo" aria-label="Giveaway terms">
-  <div class="wrap">
+<div class="legal" id="drawfooter" role="contentinfo" aria-label="Giveaway terms">
+  <button class="legal-pill" type="button" aria-controls="legal-full" aria-expanded="false">
+    <span class="dot" aria-hidden="true">i</span>18+ · Terms
+  </button>
+  <div class="wrap" id="legal-full">
     <span>18+ SA residents · Entries complimentary with membership or pass · <a href="/free-entry">Free entry route available</a></span>
     <span>
       {nextDraw ? `${nextDraw.name} closes ${nextDraw.closes}` : 'Draw dates are published with the rules before entries open'}
       · <a href="/rules">Rules online</a> · Independently audited
     </span>
+    <button class="legal-close" type="button" aria-label="Hide terms">×</button>
   </div>
 </div>
+
+<script>
+  // Bundled by Astro into an external module (CSP: script-src 'self').
+  const bar = document.getElementById('drawfooter');
+  if (bar) {
+    const pill = bar.querySelector<HTMLButtonElement>('.legal-pill')!;
+    const close = bar.querySelector<HTMLButtonElement>('.legal-close')!;
+    const mobile = matchMedia('(max-width: 980px)');
+    let open = false;
+    const setOpen = (v: boolean) => { open = v; bar.classList.toggle('open', v); pill.setAttribute('aria-expanded', String(v)); };
+    const update = () => {
+      const tuck = mobile.matches && scrollY > innerHeight * 0.6;
+      bar.classList.toggle('mini', tuck);
+      if (!tuck) setOpen(false);
+    };
+    pill.addEventListener('click', () => setOpen(!open));
+    close.addEventListener('click', () => setOpen(false));
+    addEventListener('scroll', update, { passive: true });
+    mobile.addEventListener('change', update);
+    update();
+  }
+</script>
