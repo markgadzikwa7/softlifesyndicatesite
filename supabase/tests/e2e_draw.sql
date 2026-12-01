@@ -156,3 +156,25 @@ do $$ declare t bigint; begin
   if (select count(*) from draw_results) <> 4 then raise exception 'FAIL: expected 1 winner + 3 reserves'; end if;
   raise notice 'E2E OK: % entries', t;
 end $$;
+
+-- Partner applications: anon can submit, cannot read; honeypot and flood control work
+set role anon;
+select submit_partner_application('Test Gym (Pty) Ltd', 'fitness', 'Sipho Test', 'Sipho@Example.co.za', 'partner-v0',
+  'https://example.co.za', null, array['GP','WC','XX'], 'Owner', '+27 82 000 0000', '20% off memberships', null);
+select submit_partner_application('Bot Co', 'other', 'Bot', 'bot@example.com', 'partner-v0', null, null, '{}', null, null, null, 'http://spam');
+do $$ begin
+  begin perform * from partner_applications; raise exception 'FAIL: anon can read partner applications';
+  exception when insufficient_privilege then null; end;
+  begin perform submit_partner_application('Test Gym', 'fitness', 'Sipho', 'sipho@example.co.za', 'partner-v0');
+    raise exception 'FAIL: duplicate within 10 minutes accepted';
+  exception when sqlstate '22023' then null; end;
+  begin perform submit_partner_application('X', 'fitness', 'Sipho', 'new@example.co.za', 'partner-v0');
+    raise exception 'FAIL: too-short business name accepted';
+  exception when sqlstate '22023' then null; end;
+end $$;
+reset role;
+do $$ declare r partner_applications; begin
+  if (select count(*) from partner_applications) <> 1 then raise exception 'FAIL: expected exactly 1 stored application (honeypot stored?)'; end if;
+  select * into r from partner_applications;
+  if r.contact_email <> 'sipho@example.co.za' or r.provinces <> array['GP','WC'] then raise exception 'FAIL: normalisation %', r; end if;
+end $$;

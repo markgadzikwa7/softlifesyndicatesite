@@ -55,9 +55,24 @@ export const photos = {
     credit: 'Matthias Wesselmann', page: 'https://unsplash.com/photos/gTL2Xhpnf3E', focus: 'center',
   },
   major: {
-    id: 'photo-1649888216899-047093431441',
-    alt: 'A woman training in a bright, airy loft gym',
-    credit: 'SUNDAY II SUNDAY', page: 'https://unsplash.com/photos/fQNaadxn6i4', focus: 'center',
+    id: 'photo-1758448756350-3d0eec02ba37',
+    alt: 'A premium gym with warm wood, high-end equipment and a city skyline view',
+    credit: 'Aalo Lens', page: 'https://unsplash.com/photos/fuyulf8cNmg', focus: 'center',
+  },
+  phone: {
+    id: 'photo-1761839922047-fc58829aab61',
+    alt: 'A new iPhone resting on its white box',
+    credit: 'wang binghua', page: 'https://unsplash.com/photos/Yk5HxmdyqII', focus: 'center',
+  },
+  safari: {
+    id: 'photo-1667987566780-3b31fa5485c8',
+    alt: 'An infinity pool and deck at a safari lodge overlooking the bush',
+    credit: 'Uzuri Safaris Tanzania', page: 'https://unsplash.com/photos/Ti9XCg6QOn4', focus: 'center',
+  },
+  car: {
+    id: 'photo-1671719367451-7bf05ae9549c',
+    alt: 'Keys held up in front of a new silver car',
+    credit: 'Swansway Motor Group', page: 'https://unsplash.com/photos/tgUdTefRlSw', focus: 'center',
   },
 };
 

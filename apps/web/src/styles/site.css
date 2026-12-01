@@ -305,10 +305,9 @@ nav.top { view-transition-name: topnav; }
 .prize figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 24px 20px;text-align:left;color:#fff;font-family:var(--serif);font-size:26px;letter-spacing:-.02em;
   background:linear-gradient(180deg,transparent,rgba(20,24,20,.65));display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .prize .chip{font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;background:rgba(242,237,227,.92);color:var(--club);padding:5px 10px;border-radius:999px}
-.prize + .verify{margin-top:-60px;padding-top:36px}
+.prizes + .verify{margin-top:28px}
 @media (max-width:980px){
   .prize{aspect-ratio:4/3}
-  .prize + .verify{margin-top:16px;padding-top:36px}
   .nav-actions .signin{height:40px;padding:0 10px;font-size:14px}
 }
 @media (max-width:420px){ .nav-actions .signin{padding:0 6px} }
@@ -354,4 +353,44 @@ nav.top { view-transition-name: topnav; }
   .float img{border-radius:16px}
   .tagpill{left:6px;bottom:6px;height:24px;font-size:10.5px;padding:0 8px 0 4px}
   .tagpill i{width:16px;height:16px;font-size:9px}
+}
+
+/* ================= Partners page ================= */
+.pt-hero{padding:90px 0 60px;text-align:center;background:radial-gradient(60% 70% at 50% 30%,#D6E3EE,transparent 70%)}
+.pt-hero h1{margin:22px 0}
+.pt-hero .sub{max-width:620px;margin:0 auto 30px}
+.pt-benefits .gcard{text-align:left}
+.pt-benefits .bub{margin:0 0 18px}
+.apply{display:grid;grid-template-columns:1fr 1.25fr;gap:28px;align-items:stretch}
+.apply-photo{position:relative;margin:0;border-radius:32px;overflow:hidden;min-height:420px}
+.apply-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.apply-photo figcaption{position:absolute;inset:auto 0 0;padding:60px 26px 24px;color:#fff;font-family:var(--serif);font-size:24px;letter-spacing:-.02em;background:linear-gradient(180deg,transparent,rgba(20,24,20,.7))}
+.apply-form{background:#fff;border-radius:32px;padding:36px;box-shadow:0 20px 50px rgba(27,46,34,.08);display:flex;flex-direction:column;gap:14px}
+.apply-form h2{font-size:34px;margin-bottom:6px}
+.apply-form .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.apply-form label{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:600}
+.apply-form small{color:var(--muted);font-weight:500}
+.apply-form input:not([type=checkbox]),.apply-form select,.apply-form textarea{font:inherit;font-weight:500;font-size:16px;color:var(--text);border:1px solid var(--line);background:#FBF8F2;border-radius:14px;padding:12px 14px;outline:0;width:100%}
+.apply-form input:focus,.apply-form select:focus,.apply-form textarea:focus{border-color:var(--club);background:#fff}
+.apply-form fieldset{border:0;padding:0}
+.apply-form legend{font-size:13.5px;font-weight:600;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chipbox{flex-direction:row!important;align-items:center;cursor:pointer}
+.chipbox input{position:absolute;opacity:0;pointer-events:none}
+.chipbox span{display:inline-flex;height:34px;padding:0 14px;align-items:center;border-radius:999px;border:1px solid var(--line);background:#FBF8F2;font-weight:600;font-size:13.5px;transition:background .2s,color .2s}
+.chipbox input:checked + span{background:var(--club);color:var(--bone);border-color:var(--club)}
+.chipbox input:focus-visible + span{outline:2px solid var(--brass);outline-offset:2px}
+.consent{flex-direction:row!important;align-items:flex-start;gap:10px!important;font-weight:500!important;font-size:14px!important;color:var(--muted)}
+.consent input{width:20px;height:20px;margin-top:1px;accent-color:#1B2E22;flex:none}
+.consent a{text-decoration:underline}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-msg{min-height:1.2em;font-size:14.5px;color:#8A3F12}
+.form-msg.ok{color:var(--savings)}
+.apply-form .pillbtn{align-self:flex-start}
+.apply-form .pillbtn:disabled{opacity:.6}
+@media (max-width:980px){
+  .apply{grid-template-columns:1fr}
+  .apply-photo{min-height:260px}
+  .apply-form{padding:24px}
+  .apply-form .two{grid-template-columns:1fr}
 }

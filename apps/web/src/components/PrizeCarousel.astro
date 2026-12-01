@@ -1,0 +1,83 @@
+---
+// Example-prize carousel for The Major section. Scroll-snap does the work (swipe on mobile);
+// the small script adds arrows, dots and a gentle auto-advance that pauses on hover/focus,
+// when the tab is hidden, and never runs under prefers-reduced-motion.
+import { photos, photoUrl } from '@sls/tokens/photos';
+import { examplePrizes } from '@sls/tokens/prizes';
+---
+<div class="prizes" data-carousel aria-roledescription="carousel" aria-label="Example prizes">
+  <div class="prize-track" tabindex="0">
+    {examplePrizes.map((p, i) => (
+      <figure class="prize-card" aria-roledescription="slide" aria-label={`${i + 1} of ${examplePrizes.length}`}>
+        <img src={photoUrl(p.key, 1200, 640)} srcset={`${photoUrl(p.key, 700, 373)} 700w, ${photoUrl(p.key, 1200, 640)} 1200w, ${photoUrl(p.key, 1600, 853)} 1600w`}
+             sizes="(max-width: 980px) 86vw, 780px" alt={photos[p.key].alt} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+        <figcaption><span class="chip">Example prize</span><b>{p.title}</b><span class="line">{p.line}</span></figcaption>
+      </figure>
+    ))}
+  </div>
+  <div class="prize-ctrl">
+    <button type="button" class="pc-prev" aria-label="Previous prize">‹</button>
+    <div class="pc-dots" role="tablist">
+      {examplePrizes.map((p, i) => (<button type="button" role="tab" aria-label={p.title} aria-selected={i === 0 ? 'true' : 'false'}></button>))}
+    </div>
+    <button type="button" class="pc-next" aria-label="Next prize">›</button>
+  </div>
+  <p class="prize-note">Prizes vary by draw and are set out in each draw’s published rules.</p>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
+    const track = root.querySelector<HTMLElement>('.prize-track')!;
+    const cards = [...track.children] as HTMLElement[];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('.pc-dots button')];
+    let i = 0, timer: number | undefined, paused = false;
+    const go = (n: number, smooth = true) => {
+      i = (n + cards.length) % cards.length;
+      track.scrollTo({ left: cards[i].offsetLeft - track.offsetLeft - (track.clientWidth - cards[i].clientWidth) / 2, behavior: smooth ? 'smooth' : 'auto' });
+    };
+    const sync = () => {
+      const mid = track.scrollLeft + track.clientWidth / 2;
+      let best = 0, d = Infinity;
+      cards.forEach((c, k) => { const cm = c.offsetLeft - track.offsetLeft + c.clientWidth / 2; if (Math.abs(cm - mid) < d) { d = Math.abs(cm - mid); best = k; } });
+      i = best; dots.forEach((b, k) => b.setAttribute('aria-selected', String(k === i)));
+    };
+    track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+    root.querySelector('.pc-prev')!.addEventListener('click', () => go(i - 1));
+    root.querySelector('.pc-next')!.addEventListener('click', () => go(i + 1));
+    dots.forEach((b, k) => b.addEventListener('click', () => go(k)));
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const tick = () => { if (!paused && !document.hidden) go(i + 1); };
+    if (!still) timer = window.setInterval(tick, 5000);
+    for (const ev of ['mouseenter', 'focusin', 'touchstart']) root.addEventListener(ev, () => (paused = true), { passive: true });
+    for (const ev of ['mouseleave', 'focusout']) root.addEventListener(ev, () => (paused = false));
+    addEventListener('pagehide', () => clearInterval(timer));
+  }
+</script>
+
+<style>
+  .prizes { max-width: 860px; margin: 40px auto 0; position: relative; z-index: 6; }
+  .prize-track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 6px 40px 10px; scroll-padding: 0 40px; }
+  .prize-track::-webkit-scrollbar { display: none; }
+  .prize-card { position: relative; flex: 0 0 100%; margin: 0; aspect-ratio: 15 / 8; border-radius: 28px; overflow: hidden; scroll-snap-align: center;
+    box-shadow: 0 24px 50px rgba(27, 46, 34, .14); background: var(--bubble); }
+  .prize-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.4s cubic-bezier(.16, 1, .3, 1); }
+  .prize-card:hover img { transform: scale(1.04); }
+  .prize-card figcaption { position: absolute; inset: auto 0 0; padding: 60px 26px 22px; text-align: left; color: #fff;
+    background: linear-gradient(180deg, transparent, rgba(20, 24, 20, .7)); display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .prize-card b { font-family: var(--serif); font-weight: 400; font-size: 30px; letter-spacing: -.02em; line-height: 1.1; }
+  .prize-card .line { font-size: 15px; opacity: .9; }
+  .chip { font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; background: rgba(242, 237, 227, .92); color: var(--club); padding: 5px 10px; border-radius: 999px; }
+  .prize-ctrl { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 14px; }
+  .prize-ctrl > button { width: 40px; height: 40px; border-radius: 50%; background: #fff; box-shadow: 0 6px 16px rgba(27, 46, 34, .1); font-size: 22px; line-height: 1; color: var(--club); }
+  .pc-dots { display: flex; gap: 8px; }
+  .pc-dots button { width: 8px; height: 8px; border-radius: 99px; background: #C9BFAE; transition: width .4s cubic-bezier(.16, 1, .3, 1), background .3s; }
+  .pc-dots button[aria-selected='true'] { width: 24px; background: var(--club); }
+  .prize-note { font-size: 13.5px; color: var(--muted); margin-top: 10px; }
+  @media (max-width: 980px) {
+    .prize-track { padding: 6px 20px 10px; gap: 12px; scroll-padding: 0 20px; margin: 0 -24px; }
+    .prize-card { flex-basis: 86%; aspect-ratio: 4 / 5; border-radius: 24px; }
+    .prize-card b { font-size: 24px; }
+    .prize-ctrl > button { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .prize-card img, .pc-dots button { transition: none; } }
+</style>

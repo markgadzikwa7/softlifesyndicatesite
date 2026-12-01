@@ -11,6 +11,10 @@
     "./photos": {
       "types": "./photos.d.ts",
       "default": "./photos.js"
+    },
+    "./prizes": {
+      "types": "./prizes.d.ts",
+      "default": "./prizes.js"
     }
   },
   "scripts": {

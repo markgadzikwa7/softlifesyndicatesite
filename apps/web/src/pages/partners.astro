@@ -1,10 +1,104 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { SUPABASE_URL, SUPABASE_KEY, PARTNER_CONSENT_VERSION } from '../data/site';
+import { photos, photoUrl } from '@sls/tokens/photos';
+const categories = [
+  ['fitness', 'Fitness & wellness'], ['food', 'Food, dining & drinks'], ['fashion', 'Fashion & accessories'],
+  ['beauty', 'Beauty & grooming'], ['tech', 'Tech & electronics'], ['auto', 'Auto & mobility'],
+  ['travel', 'Travel & stays'], ['home', 'Home & living'], ['other', 'Something else'],
+];
+const provinces = [['GP','Gauteng'],['WC','Western Cape'],['KZN','KwaZulu-Natal'],['EC','Eastern Cape'],['FS','Free State'],['LP','Limpopo'],['MP','Mpumalanga'],['NW','North West'],['NC','Northern Cape'],['ONLINE','Online, nationwide']];
 ---
-<Base title="Partner with us | Soft Life Syndicate">
-  <article class="page">
-    <h1>Partner with us</h1>
-    <p class="notice">Draft placeholder. Partner onboarding opens soon.</p>
-    <p>Offer our members an exclusive price and get high-intent customers at no acquisition cost. We share aggregated, POPIA-compliant performance reports.</p>
-  </article>
+<Base title="Partner with us | Soft Life Syndicate" description="Offer Soft Life Syndicate members an exclusive price and reach high-intent South African customers at no acquisition cost.">
+  <section class="pt-hero">
+    <div class="wrap center">
+      <span class="badge">For brands</span>
+      <h1>Grow with the<br />Syndicate.</h1>
+      <p class="sub">We’re targeting 200+ South African partner brands by the end of 2028, and we’re always expanding our network. Offer members an exclusive price; we bring you customers who are ready to spend.</p>
+      <a href="#apply" class="pillbtn">Apply to partner</a>
+    </div>
+  </section>
+
+  <section class="sec pt0"><div class="wrap">
+    <div class="g3 pt-benefits">
+      <div class="gcard"><div class="bub"><Icon name="store" /></div><h3>No acquisition cost</h3><p>Listing is free. You set the member offer; we promote it to members who chose your category.</p></div>
+      <div class="gcard"><div class="bub"><Icon name="tag" /></div><h3>Codes you control</h3><p>Static codes, single-use code pools or tracked links. Pause or change an offer any time.</p></div>
+      <div class="gcard"><div class="bub"><Icon name="globe" /></div><h3>POPIA-safe reporting</h3><p>See views, reveals and redemptions in totals. Member details are only shared if a member opts in.</p></div>
+    </div>
+  </div></section>
+
+  <section class="sec pt0" id="apply"><div class="wrap">
+    <div class="apply">
+      <figure class="apply-photo">
+        <img src={photoUrl('dining', 900, 1100)} alt={photos.dining.alt} loading="lazy" />
+        <figcaption>Tell us about your brand. We reply within 5 working days.</figcaption>
+      </figure>
+      <form class="apply-form" id="partner-form" novalidate data-url={SUPABASE_URL} data-key={SUPABASE_KEY} data-consent={PARTNER_CONSENT_VERSION}>
+        <h2>Partner application</h2>
+        <div class="two">
+          <label>Business name<input name="business_name" required minlength="2" maxlength="120" autocomplete="organization" /></label>
+          <label>Website or social page<input name="website" maxlength="200" inputmode="url" placeholder="https://" /></label>
+        </div>
+        <div class="two">
+          <label>Category<select name="category" required><option value="" disabled selected>Choose</option>{categories.map(([v, l]) => <option value={v}>{l}</option>)}</select></label>
+          <label>CIPC registration no. <small>(optional)</small><input name="cipc_reg_no" maxlength="40" placeholder="2024/123456/07" /></label>
+        </div>
+        <fieldset><legend>Where can members use your offer?</legend>
+          <div class="chips">{provinces.map(([v, l]) => <label class="chipbox"><input type="checkbox" name="provinces" value={v} /><span>{l}</span></label>)}</div>
+        </fieldset>
+        <div class="two">
+          <label>Your name<input name="contact_name" required minlength="2" maxlength="80" autocomplete="name" /></label>
+          <label>Your role<input name="contact_role" maxlength="80" autocomplete="organization-title" /></label>
+        </div>
+        <div class="two">
+          <label>Work email<input name="contact_email" type="email" required maxlength="160" autocomplete="email" /></label>
+          <label>Phone <small>(optional)</small><input name="contact_phone" type="tel" maxlength="20" autocomplete="tel" placeholder="+27 82 123 4567" /></label>
+        </div>
+        <label>Offer idea <small>(optional)</small><textarea name="offer_idea" maxlength="1000" rows="3" placeholder="e.g. 20% off monthly memberships, or 2-for-1 tastings on weekdays"></textarea></label>
+        <label class="hp" aria-hidden="true">Company fax<input name="company_fax" tabindex="-1" autocomplete="off" /></label>
+        <label class="consent"><input type="checkbox" name="consent" required />
+          <span>I agree that Soft Life Syndicate may store these business contact details and contact me about partnering, as set out in the <a href="/privacy">privacy notice</a> (POPIA).</span></label>
+        <p class="form-msg" role="status" aria-live="polite"></p>
+        <button class="pillbtn" type="submit">Send application</button>
+      </form>
+    </div>
+  </div></section>
 </Base>
+
+<script>
+  const form = document.getElementById('partner-form') as HTMLFormElement | null;
+  if (form) {
+    const msg = form.querySelector<HTMLElement>('.form-msg')!;
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const say = (t: string, ok = false) => { msg.textContent = t; msg.classList.toggle('ok', ok); };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const f = new FormData(form);
+      const v = (k: string) => String(f.get(k) ?? '').trim();
+      btn.disabled = true; say('Sending…');
+      try {
+        const res = await fetch(`${form.dataset.url}/rest/v1/rpc/submit_partner_application`, {
+          method: 'POST',
+          headers: { apikey: form.dataset.key!, Authorization: `Bearer ${form.dataset.key}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            p_business_name: v('business_name'), p_category: v('category'), p_contact_name: v('contact_name'),
+            p_contact_email: v('contact_email'), p_consent_version: form.dataset.consent,
+            p_website: v('website') || null, p_cipc_reg_no: v('cipc_reg_no') || null, p_provinces: f.getAll('provinces').map(String),
+            p_contact_role: v('contact_role') || null, p_contact_phone: v('contact_phone') || null,
+            p_offer_idea: v('offer_idea') || null, p_company_fax: v('company_fax') || null,
+          }),
+        });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(String(err.message || 'Something went wrong. Please try again.').replace(/^please check the form: .*/i, 'Please check the form and try again.'));
+        }
+        form.reset();
+        say('Thank you. Your application is in, and we’ll be in touch within 5 working days.', true);
+      } catch (err) {
+        say(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
+      } finally { btn.disabled = false; }
+    });
+  }
+</script>

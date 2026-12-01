@@ -44,3 +44,8 @@ export const faq: [string, string][] = [
     'We follow POPIA. Partners only ever see totals, never your name or contact details, unless you choose to share them.',
   ],
 ];
+
+// Public Supabase config (publishable key is designed for browsers; RLS + RPC checks protect data).
+export const SUPABASE_URL = 'https://hoicsphwlywwnrqgvtae.supabase.co';
+export const SUPABASE_KEY = 'sb_publishable_-YTX_UaH1mtuIi7ZbRK66A_Zk3CyDf5';
+export const PARTNER_CONSENT_VERSION = 'partner-contact-v1-2026-12';
