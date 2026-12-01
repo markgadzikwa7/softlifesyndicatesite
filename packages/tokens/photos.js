@@ -4,11 +4,6 @@
 // Alt text is written for what each photo shows here, not copied from Unsplash.
 
 export const photos = {
-  social: {
-    id: 'photo-1611432580340-af48bd7549ed',
-    alt: 'Two friends laughing together on a sofa',
-    credit: 'alex starnes', page: 'https://unsplash.com/photos/tbYPDBChsZU', focus: 'center',
-  },
   fitness: {
     id: 'photo-1635863807845-add1be925a2f',
     alt: 'A smiling woman lifting two orange kettlebells',
@@ -33,11 +28,6 @@ export const photos = {
     id: 'photo-1586960805232-9ad00a8c0faf',
     alt: 'Camps Bay and the Twelve Apostles above a turquoise sea, Cape Town',
     credit: 'Sophie de Klerk', page: 'https://unsplash.com/photos/sd2PgusmQLw', focus: 'center',
-  },
-  celebrate: {
-    id: 'photo-1737649507334-92c9fa4beb7c',
-    alt: 'Friends in festive dress smiling together at a celebration',
-    credit: 'Eyo Archibong', page: 'https://unsplash.com/photos/QV1He79BVgc', focus: 'top',
   },
   friends: {
     id: 'photo-1622352496174-9e1d969b1945',

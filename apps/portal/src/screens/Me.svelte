@@ -12,8 +12,8 @@
   // Tiers are sold on their perks; entries live in the Major tab, beside the free entry route.
   const perks: Record<string, [string, boolean][]> = {
     essentials: [['Full partner portal', true], ['Flash sales', true], ['Early flash-sale access', false], ['Concierge offers', false]],
-    plus: [['Full partner portal', true], ['Flash sales', true], ['Early flash-sale access [proposed]', true], ['Concierge offers', false]],
-    black: [['Full partner portal', true], ['Flash sales', true], ['Early flash-sale access [proposed]', true], ['Concierge offers [proposed]', true]],
+    plus: [['Full partner portal', true], ['Flash sales', true], ['Early flash-sale access · planned', true], ['Concierge offers', false]],
+    black: [['Full partner portal', true], ['Flash sales', true], ['Early flash-sale access · planned', true], ['Concierge offers · planned', true]],
   };
   const look: Record<string, [string, string]> = {
     essentials: ['linear-gradient(135deg,#F2EDE3,#D8CBB0)', '#1B2E22'],
@@ -75,7 +75,7 @@
           <div class="li"><span>{label}</span>{#if on}<span class="ok"><Icon name="check" size={12} stroke="#fff" w={3.5} /></span>{:else}<span class="no"></span>{/if}</div>
         {/each}
       </div>
-      <p class="foot">Each tier is sold on its perks. Major entries are listed in the Major tab, beside the free entry route. [Proposed] perks are not final.</p>
+      <p class="foot">Each tier is sold on its perks. Major entries are listed in the Major tab, beside the free entry route. Planned perks are not final.</p>
       <button class="cta" disabled style="margin-top:12px">Card payments open soon</button>
       <button class="cta soft" style="margin-top:8px" onclick={notifyMe}>{consentOn('marketing_email') ? 'You’re on the list ✓' : 'Email me when memberships open'}</button>
     {/if}

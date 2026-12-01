@@ -22,6 +22,8 @@ for (const f of pages) {
   }
   const lot = text.match(/[^.?!]*\blotter(y|ies)\b[^.?!]*[.?!]?/gi) || [];
   for (const s of lot) if (!allowLottery.test(s)) { console.error(`✗ ${f}: "lottery" outside the FAQ denial: ${s.trim()}`); fail++; }
+  const ph = text.match(/\[[A-Z][A-Za-z .,']{1,40}\]/);
+  if (ph) { console.error(`✗ ${f}: bracketed placeholder "${ph[0]}"`); fail++; }
   if (/<script(?![^>]*\bsrc=)[^>]*>/i.test(html)) { console.error(`✗ ${f}: inline <script> (blocked by CSP script-src 'self')`); fail++; }
   if (!html.includes('aria-label="Giveaway terms"')) { console.error(`✗ ${f}: draw footer missing`); fail++; }
   if (!/href="\/free-entry"/.test(html)) { console.error(`✗ ${f}: free entry route link missing`); fail++; }

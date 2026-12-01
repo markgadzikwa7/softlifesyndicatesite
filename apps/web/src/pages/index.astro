@@ -9,7 +9,7 @@ import { PORTAL_URL, SIGNIN_URL, faq, tiers } from '../data/site';
 import { photos, photoUrl, photoSrcset } from '@sls/tokens/photos';
 // Floating photo cards around the phone (Popcorn-style). Order = stacking order.
 const floats = [
-  { key: 'friends', tag: 'Nights out', cls: 'f1', w: 640, h: 470 },
+  { key: 'friends', tag: 'Days out', cls: 'f1', w: 640, h: 470 },
   { key: 'winelands', tag: 'Winelands weekends', cls: 'f2', w: 640, h: 430 },
   { key: 'dining', tag: 'Dining', cls: 'f3', w: 520, h: 640 },
   { key: 'fitness', tag: 'Fitness', cls: 'f4', w: 480, h: 600 },
@@ -42,15 +42,15 @@ const from = tiers[0].monthly;
           <div class="mini"><div>Gold VIP<small>R249 / month</small></div><div>Streak<small>7 months · 1.6×</small></div></div></div>
         <div class="tile"><div class="hd"><span>Confirmed savings</span><span>This year</span></div>
           <div class="amt tnum">R4,820</div>
-          <div class="row"><span>[Gym partner]</span><span class="ok">+R270</span></div>
-          <div class="row"><span>[Wine estate]</span><span class="ok">+R180</span></div></div>
+          <div class="row"><span>Partner gym</span><span class="ok">+R270</span></div>
+          <div class="row"><span>Winelands estate</span><span class="ok">+R180</span></div></div>
       </Phone>
       <Phone class="p2">
         <div class="ph-title left">Perks</div>
         <div class="ph-label">For you</div>
-        <div class="tile"><div class="row"><span>[Gym partner]</span><span class="ok">Save 30%</span></div><div class="row"><span>[Wine estate]</span><span class="ok">2-for-1</span></div><div class="row"><span>[Rosebank boutique]</span><span class="ok">Save 20%</span></div><div class="row"><span>[Coastal hotel]</span><span class="ok">Save 25%</span></div></div>
+        <div class="tile"><div class="row"><span>Partner gym</span><span class="ok">Save 30%</span></div><div class="row"><span>Winelands estate</span><span class="ok">2-for-1</span></div><div class="row"><span>Rosebank boutique</span><span class="ok">Save 20%</span></div><div class="row"><span>Coastal hotel</span><span class="ok">Save 25%</span></div></div>
         <div class="ph-label">The Major</div>
-        <div class="tile"><div class="row"><span>Your entries</span><span>48</span></div><div class="row"><span>Closes</span><span>[date], 20:00</span></div></div>
+        <div class="tile"><div class="row"><span>Your entries</span><span>48</span></div><div class="row"><span>Closes</span><span>Fri, 20:00</span></div></div>
       </Phone>
     </div>
   </header>
@@ -62,7 +62,7 @@ const from = tiers[0].monthly;
       <div><div class="bub"><Icon name="store" /></div><h3>40+ South African<br />partner brands*</h3></div>
       <div><div class="bub"><Icon name="sun" /></div><h3>The Major, free<br />with membership</h3></div>
     </div>
-    <p class="foot-note">*Launch target. Partner names and figures in these previews are placeholders.</p>
+    <p class="foot-note">*Launch target. Names and figures in these previews are illustrative, not real partners or members.</p>
   </div></section>
 
   <!-- LIFESTYLE: Popcorn sky panel, phone in the middle, photos floating around it -->
@@ -96,7 +96,7 @@ const from = tiers[0].monthly;
     <p class="sub" style="margin-top:20px">Join in 5 minutes. Save from your first coffee.</p>
     <div class="g3">
       <div class="gcard"><div class="inner"><span style="font-size:15px;font-weight:600">Monthly fee</span><span class="big tnum">R{from}</span><span class="chk">✓ Cancel anytime</span></div><h3>Simple</h3><p>Pay monthly or annually.<br />No contracts, no fine print.</p></div>
-      <div class="gcard"><div class="inner"><span style="font-size:13px;color:var(--muted)">Your [Gym partner] code</span><span class="code">SLS-7K2Q</span><span class="chk">✓ Single use</span></div><h3>Instant</h3><p>Tap a perk, reveal your code,<br />save at the till or online.</p></div>
+      <div class="gcard"><div class="inner"><span style="font-size:13px;color:var(--muted)">Your Partner gym code</span><span class="code">SLS-7K2Q</span><span class="chk">✓ Single use</span></div><h3>Instant</h3><p>Tap a perk, reveal your code,<br />save at the till or online.</p></div>
       <div class="gcard"><div class="inner" style="gap:10px"><div class="tagrow"><span>Fitness</span><span class="chk">✓ Member price</span></div><div class="tagrow"><span>Dining</span><span class="chk">✓ Member price</span></div><div class="tagrow"><span>Fashion</span><span class="chk">✓ Member price</span></div></div><h3>Everywhere you go</h3><p>Fitness, dining, fashion,<br />tech, travel and auto.</p></div>
     </div>
   </div></section>
@@ -110,7 +110,7 @@ const from = tiers[0].monthly;
         <Phone>
           <MemberHead />
           <div class="tile"><div class="hd"><span>Saved this year</span><span>Details ›</span></div><div class="amt tnum" style="font-size:30px">R4,820</div></div>
-          <div class="tile"><div class="row"><span>[Gym partner]</span><span class="ok">Save 30%</span></div><div class="row"><span>[Wine estate]</span><span class="ok">2-for-1</span></div></div>
+          <div class="tile"><div class="row"><span>Partner gym</span><span class="ok">Save 30%</span></div><div class="row"><span>Winelands estate</span><span class="ok">2-for-1</span></div></div>
         </Phone></div>
       <div class="bcard"><h3>Concierge</h3><p class="sub">Ask for a deal and it finds it</p>
         <a href={PORTAL_URL} class="more">Try it <i><Icon name="chev" size={10} stroke="#F4F0E8" width={3.5} /></i></a>
@@ -166,9 +166,9 @@ const from = tiers[0].monthly;
     <h2>The best perk?<br />The humans.</h2>
     <p class="sub mt">Real people on WhatsApp and chat.<br />Helping with codes, cards and the odd restaurant pick.</p>
     <div class="chat" aria-label="Example support conversation">
-      <div class="msg"><div class="av">L</div><div class="bb"><b>[Member] <small>17:30</small></b>The gym says my code is for new members only?</div></div>
+      <div class="msg"><div class="av">L</div><div class="bb"><b>Lerato <small>17:30</small></b>The gym says my code is for new members only?</div></div>
       <div class="msg r"><div class="av">C</div><div class="bb"><b>Concierge, Syndicate team <small>17:31</small></b>Sorted. Here’s the code for existing members: SLS-GYM-2Q8L</div></div>
-      <div class="msg"><div class="av">L</div><div class="bb"><b>[Member] <small>17:32</small></b>Sharp, thank you!</div></div>
+      <div class="msg"><div class="av">L</div><div class="bb"><b>Lerato <small>17:32</small></b>Sharp, thank you!</div></div>
     </div>
     <p class="foot-note">Example conversation.</p>
   </div></section>
@@ -179,7 +179,7 @@ const from = tiers[0].monthly;
       <h2>Why should rewards need<br />a medical aid?</h2>
       <div class="memcard" role="img" aria-label="Illustrative Soft Life membership card">
         <div class="top"><span class="wm">Soft Life</span><Logo width={64} fill="#E2C68E" /></div>
-        <div class="ft"><span>[Thandi M.]</span><span>Gold VIP</span></div>
+        <div class="ft"><span>Thandi M.</span><span>Gold VIP</span></div>
       </div>
     </div>
     <div class="cloud" style="left:8%;bottom:-20px;transform:scale(2)"><span></span></div>
@@ -206,7 +206,7 @@ const from = tiers[0].monthly;
       <Phone nav>
         <MemberHead />
         <div class="tile"><div class="mini"><div>Gold VIP<small>Active</small></div><div>48 entries<small>The Major</small></div></div></div>
-        <div class="tile"><div class="row"><span>[Gym partner]</span><span class="ok">Save 30%</span></div><div class="row"><span>[Wine estate]</span><span class="ok">2-for-1</span></div></div>
+        <div class="tile"><div class="row"><span>Partner gym</span><span class="ok">Save 30%</span></div><div class="row"><span>Winelands estate</span><span class="ok">2-for-1</span></div></div>
       </Phone>
       <div class="fr"><h3>One club,<br />three tiers.</h3><div class="price tnum">R{from}</div><small>From, per month</small><a href={PORTAL_URL} class="pillbtn light">Join</a></div>
     </div>
