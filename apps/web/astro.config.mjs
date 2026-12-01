@@ -8,4 +8,6 @@ export default defineConfig({
   trailingSlash: 'never',
   build: { format: 'file', inlineStylesheets: 'auto' },
   compressHTML: true,
+  // Keep every script as an external file: the CSP (script-src 'self') blocks inline scripts.
+  vite: { build: { assetsInlineLimit: 0 } },
 });
