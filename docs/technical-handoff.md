@@ -74,9 +74,14 @@ The style guide (colours, monogram lockups and crests) is at https://claude.ai/a
 3. Portal and PWA screens reading real data through RLS
 4. Paystack card storage, the billing scheduler, dunning and webhooks
 5. Pass checkout with Ozow
-6. Partner offers and the code pool (`claim_offer_code`)
+6. Partner offers and the code pool (`claim_offer_code`), built to `docs/specs/redemption-security.md` (rails A-D) and `docs/specs/booking-requests.md` (rail E: in-app booking requests for hotels, restaurants, spas and classes, with one-click partner accept/decline and a post-stay check)
 7. Draw freeze/run plus the public verification page and verify.py pack export
 8. PWA install, notifications and the admin console
+
+## 6a. Partner data rule (decided 1 Dec 2026)
+- Only SLS knows which member viewed, revealed, requested or redeemed what.
+- Partner-facing views, pages, reports, exports and webhooks carry no `user_id`, name or contact: totals and code-level status only (code, dates, nights or amount, status).
+- The one exception is a booking request, where the member ticks consent to share their own name and contact with that partner for that booking.
 
 ## 7. Compliance guardrails (always)
 - Never price an entry.

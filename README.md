@@ -13,7 +13,7 @@ South African members' rewards club: member prices at partner brands, plus the M
 | `supabase/tests` | End-to-end draw test (local throwaway Postgres only) |
 | `tools/verify/verify.py` | Independent draw verifier shipped in every audit pack (stdlib only) |
 | `scripts/check-copy.mjs` | Compliance copy check, runs after every build |
-| `docs/` | Technical handoff |
+| `docs/` | Technical handoff (`technical-handoff.md`) and build specs in `docs/specs/`: partner redemption (`redemption-security.md`) and booking requests (`booking-requests.md`) |
 
 Coming in later build steps: `apps/portal` (desktop portal + PWA), `supabase/functions` (webhooks, billing).
 
